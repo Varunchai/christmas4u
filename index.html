@@ -43,7 +43,6 @@ h1{font-size:clamp(46px,8vw,92px);line-height:1.05;margin:18px 0 8px}h1 em{color
 h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .section-head p{color:var(--muted);font-size:13px;line-height:1.9}
 
-/* Page 2: Winter World + Detailed Snowglobe */
 .winter{background:linear-gradient(180deg,#122924 0%,#1d3439 60%,#16272c 100%);text-align:center;overflow:hidden}
 .snowglobe-wrap{width:min(310px,76vw);margin:26px auto 22px;position:relative;display:flex;flex-direction:column;align-items:center}
 .snowglobe{width:100%;aspect-ratio:1;border-radius:50%;border:7px solid rgba(255,250,240,.85);background:radial-gradient(circle at 32% 24%,#436773 0%,#223f49 48%,#13252d 100%);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 0 36px rgba(255,250,240,.22);display:grid;place-items:center;position:relative;overflow:hidden}
@@ -53,7 +52,6 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .globe-plaque{background:linear-gradient(180deg,#e4c98d,#b6914b);color:#2c1d11;font-family:'Playfair Display',serif;font-style:italic;font-size:11px;letter-spacing:.08em;padding:3px 16px;border-radius:4px;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
 .winter p{max-width:550px;margin:0 auto;color:#cfd9d4;font-size:13px;line-height:2}
 
-/* Snow inside globe */
 .globe-flake{animation:globeFall linear infinite}
 @keyframes globeFall{
   0%{transform:translateY(-12px);opacity:0}
@@ -67,7 +65,6 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
   100%{transform:translateY(-16px) scale(1.45);opacity:0}
 }
 
-/* Page 3: Our Little Moments (darker slate-pine background so snow pops) */
 .memories{background:linear-gradient(180deg,#16272c 0%,#1f3533 50%,#182d29 100%)}
 .timeline{max-width:900px;margin:auto;position:relative}
 .timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(215,185,120,.45)}
@@ -80,13 +77,12 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .polaroid:hover,.memory:nth-child(even) .polaroid:hover{transform:rotate(0) translateY(-5px)}
 .photo{height:245px;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}
 .photo .fallback-icon{width:28px;height:28px;color:var(--pine);opacity:.75;margin:0 auto 6px;display:block}
-.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:var(--obj-pos,50% 50%);position:absolute;inset:0}
 .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:245px;padding:0;background:transparent}
 .photo-slot{position:relative;height:100%;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:11px;text-align:center;padding:10px;overflow:hidden}
-.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-slot img{width:100%;height:100%;object-fit:cover;object-position:var(--obj-pos,50% 50%);position:absolute;inset:0}
 .memory h3{font:italic 21px 'Playfair Display',serif;color:var(--pine);margin:14px 4px 2px;text-align:center}
 
-/* Page 4: Polaroid String Gallery */
 .string-gallery{background:linear-gradient(180deg,#182d29 0%,#22313a 100%);padding:86px 5vw 96px;overflow:hidden}
 .string-stage{position:relative;max-width:1100px;margin:10px auto 0;padding:34px 10px 10px}
 .string-line{position:absolute;left:0;right:0;top:24px;height:28px;border-top:2px solid #c9ab72;border-radius:50%/100% 100% 0 0;opacity:.85;pointer-events:none}
@@ -104,7 +100,6 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .hanging-photo{aspect-ratio:4/5;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:10px;text-align:center;padding:8px;position:relative;overflow:hidden}
 .hanging-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 
-/* Page 5: Letter */
 .letter{background:linear-gradient(180deg,#22313a 0%,#1a2c29 100%)}
 .letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 24px 55px rgba(0,0,0,.35);position:relative;color:var(--ink)}
 .letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}
@@ -112,10 +107,8 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .letter-card p{font-size:14px;line-height:2.15;color:#565f56;position:relative}
 .sign{font:italic 24px 'Playfair Display','Noto Sans Thai',serif;color:var(--wine);text-align:right;margin-top:30px}
 
-/* Page 6: Wishes */
 .wishes{background:#132e27;color:#fff7e9}.wishes .section-head h2{color:#fff7e9}.wishes .section-head p{color:#d1d8cb}.wish-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1000px;margin:auto}.wish{min-height:175px;border:1px solid #9eae9670;border-radius:100px 100px 18px 18px;padding:24px 12px;text-align:center;background:#ffffff08;cursor:pointer;transition:.25s}.wish:hover{background:#ffffff16;transform:translateY(-6px)}.wish .star{font-size:30px;color:var(--gold)}.wish h3{font-family:'Playfair Display',serif;font-size:14px;font-weight:500;margin:12px 0 6px}.wish p{font-size:11px;color:#d3d9cc;line-height:1.7}
 
-/* Page 7: Gift */
 .gift{background:radial-gradient(ellipse at center,#2c5246,#112620 72%);color:#fff8e9;text-align:center}.gift .section-head h2{color:#fff8e9}.gift .section-head p{color:#d8dfd3}.giftbox{width:118px;height:118px;display:inline-grid;place-items:center;cursor:pointer;filter:drop-shadow(0 15px 20px #0005);transition:.3s;animation:float 3s ease-in-out infinite;background:none;border:0;color:var(--gold)}.giftbox:hover{transform:scale(1.1) rotate(-4deg)}
 .secret{max-width:640px;margin:28px auto 0;display:none}.secret.show{display:block;animation:reveal .8s both}
 .gift-card{position:relative;background:linear-gradient(160deg,#fffaf0 0%,#f5ebd6 100%);color:var(--ink);border-radius:18px;padding:clamp(28px,5vw,44px);border:1px solid rgba(215,185,120,.75);box-shadow:0 24px 60px rgba(0,0,0,.38);text-align:center}
@@ -218,7 +211,6 @@ section{scroll-margin-top:68px;}
             <stop offset="100%" stop-color="#fff4cc" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <!-- Moon & Stars -->
         <circle cx="170" cy="64" r="34" fill="url(#moonGlow)"/>
         <path d="M172 48a16 16 0 1 0 14 23 13 13 0 1 1-14-23z" fill="#fff3c4"/>
         <circle cx="62" cy="58" r="1.8" fill="#fff8e1"/>
@@ -227,33 +219,25 @@ section{scroll-margin-top:68px;}
         <circle cx="198" cy="96" r="1.5" fill="#fff8e1"/>
         <circle cx="44" cy="92" r="1.2" fill="#fff8e1"/>
 
-        <!-- Distant pine hills -->
         <path d="M-10 176 Q60 132 130 162 T250 158 L250 240 L-10 240 Z" fill="#2c4c54" opacity="0.7"/>
         <path d="M-10 182 Q75 154 150 176 T250 172 L250 240 L-10 240 Z" fill="#e6ecf0"/>
         <path d="M-10 194 Q120 174 250 196 L250 240 L-10 240 Z" fill="#fffaf2"/>
 
-        <!-- Chimney smoke -->
         <circle class="smoke" cx="116" cy="100" r="4" fill="#eef4f5" style="animation-delay:0s"/>
         <circle class="smoke" cx="122" cy="90" r="5" fill="#eef4f5" style="animation-delay:1.3s"/>
         <circle class="smoke" cx="118" cy="79" r="3.5" fill="#eef4f5" style="animation-delay:2.6s"/>
 
-        <!-- Cozy Cabin -->
         <rect x="110" y="102" width="10" height="22" rx="1" fill="#6b4432"/>
         <rect x="74" y="128" width="58" height="44" rx="2" fill="#7c5238"/>
         <path d="M66 130 L103 98 L140 130 Z" fill="#4f3324"/>
-        <!-- Snow on roof -->
         <path d="M64 130 L103 96 L142 130 L134 132 L103 105 L72 132 Z" fill="#fffaf2"/>
-        <!-- Door -->
         <rect x="97" y="148" width="12" height="24" rx="1" fill="#3e261a"/>
-        <!-- Warm windows -->
         <rect x="81" y="140" width="10" height="12" rx="1" fill="#ffd98a"/>
         <rect x="115" y="140" width="10" height="12" rx="1" fill="#ffd98a"/>
         <path d="M86 140v12M81 146h10M120 140v12M115 146h10" stroke="#5b3a29" stroke-width="1"/>
-        <!-- Window glow -->
         <circle cx="86" cy="146" r="14" fill="#ffcf70" opacity="0.22"/>
         <circle cx="120" cy="146" r="14" fill="#ffcf70" opacity="0.22"/>
 
-        <!-- Pine trees -->
         <g transform="translate(36,118)">
           <rect x="13" y="44" width="6" height="14" fill="#4a3022"/>
           <polygon points="16,4 3,28 29,28" fill="#1e4d40"/>
@@ -269,12 +253,10 @@ section{scroll-margin-top:68px;}
           <circle cx="18" cy="3" r="2.2" fill="#e4c98d"/>
         </g>
 
-        <!-- Lamp post -->
         <line x1="145" y1="142" x2="145" y2="178" stroke="#2c2a28" stroke-width="2.5"/>
         <circle cx="145" cy="140" r="12" fill="#ffd98a" opacity="0.32"/>
         <circle cx="145" cy="140" r="3.6" fill="#fff1bd"/>
 
-        <!-- Inside snow flakes -->
         <circle class="globe-flake" cx="55" cy="20" r="2" fill="#fff" style="animation-duration:5.5s;animation-delay:0s"/>
         <circle class="globe-flake" cx="88" cy="10" r="1.5" fill="#fff" style="animation-duration:6.5s;animation-delay:1.2s"/>
         <circle class="globe-flake" cx="122" cy="18" r="2.1" fill="#fff" style="animation-duration:5.8s;animation-delay:2.1s"/>
@@ -468,7 +450,7 @@ const MOMENTS = [
     note: { en: 'Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.', th: 'แสงนุ่ม ๆ ผ่านกระจก จังหวะพักใจกลางวัน และรอยยิ้มที่ติดอยู่ในภาพ' }
   },
   {
-    type: 'single', src: 'images/moment6.png', alt: 'You Asked for a Photo', icon: 'camera',
+    type: 'single', src: 'images/moment6.png', alt: 'You Asked for a Photo', icon: 'camera', pos: '50% 70%',
     title: 'You Asked for a Photo',
     note: { en: 'I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.', th: 'ตอนนั้นแค่อยากเจอเฉย ๆ ไม่คิดว่าจะชวนถ่ายโฟโต้บูธ พอได้รูปติดมือกลับมาคือดีใจมากจริง ๆ' }
   },
@@ -508,12 +490,13 @@ function iconSvg(kind) {
 function renderDynamicSections() {
   const tl = document.getElementById('timeline');
   tl.innerHTML = MOMENTS.map((m) => {
+    const posStyle = m.pos ? ` style="--obj-pos:${m.pos}"` : '';
     const media = m.type === 'pair'
       ? `<div class="photo-pair">
           <div class="photo-slot"><div>${m.srcs[0].replace('images/','')}</div><img src="${m.srcs[0]}" alt="${m.alts[0]}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
           <div class="photo-slot"><div>${m.srcs[1].replace('images/','')}</div><img src="${m.srcs[1]}" alt="${m.alts[1]}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
         </div>`
-      : `<div class="photo"><div>${iconSvg(m.icon)}${m.src}</div><img src="${m.src}" alt="${m.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`;
+      : `<div class="photo"><div>${iconSvg(m.icon)}${m.src}</div><img src="${m.src}" alt="${m.alt}"${posStyle} loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`;
     const t = m.title.replace(/'/g, "\\'");
     const n = m.note[lang].replace(/'/g, "\\'");
     return `<article class="memory">
@@ -582,7 +565,6 @@ function toggleGiftCard(btn) {
   document.getElementById('giftIcon').style.transform = isOpen ? 'scale(0.95)' : 'none';
 }
 
-// Smooth mobile-friendly snow canvas
 const canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
 let flakes = [], lastTime = 0, scrollPauseUntil = 0;
 window.addEventListener('scroll', () => { scrollPauseUntil = performance.now() + 90; }, { passive: true });
