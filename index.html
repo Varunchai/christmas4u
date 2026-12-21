@@ -21,7 +21,7 @@ section{padding:100px 7vw;position:relative}.hero{min-height:100vh;background:ra
 .section-head{text-align:center;max-width:650px;margin:0 auto 48px}.section-head .eyebrow{color:var(--wine)}h2{font-size:clamp(36px,5vw,56px);margin:10px 0;color:var(--pine)}.section-head p{color:var(--muted);font-size:13px;line-height:1.9}
 .winter{background:#e8e9df;text-align:center;overflow:hidden}.snowglobe{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;margin:30px auto 25px;border:9px solid #fffaf0;background:radial-gradient(circle at 35% 25%,#d5e2d7,#76968a 70%,#496b5f);box-shadow:0 20px 45px #334c3d30;display:grid;place-items:center;position:relative;overflow:hidden}.snowglobe:after{content:"";position:absolute;bottom:0;width:100%;height:32%;background:#f7f2e8;border-radius:50% 50% 0 0}.globe-scene{z-index:1;font-size:90px;filter:drop-shadow(0 8px 8px #2344)}.winter p{max-width:550px;margin:0 auto;color:#69756d;font-size:13px;line-height:2}
 .memories{background:var(--paper)}.timeline{max-width:900px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#d9c99f}.memory{width:50%;padding:0 42px 55px 0;position:relative}.memory:nth-child(even){margin-left:50%;padding:0 0 55px 42px}.memory:after{content:"✦";position:absolute;right:-7px;top:18px;color:var(--wine);font-size:14px}.memory:nth-child(even):after{right:auto;left:-7px}
-.polaroid{background:white;padding:12px 12px 18px;box-shadow:0 12px 30px #3a38251a;transform:rotate(-1.5deg);transition:.3s;cursor:pointer}.memory:nth-child(even) .polaroid{transform:rotate(1.5deg)}.polaroid:hover{transform:rotate(0) translateY(-5px)}
+.polaroid{background:white;padding:12px 12px 18px;box-shadow:0 12px 30px #3a38251a;transform:rotate(-1.5deg);transition:.3s;cursor:pointer}.memory:nth-child(even) .polaroid{transform:rotate(1.5deg)}.polaroid:hover,.memory:nth-child(even) .polaroid:hover{transform:rotate(0) translateY(-5px)}
 .photo{height:230px;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}.photo span{font-size:34px;display:block;margin-bottom:8px}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:230px;padding:0;background:transparent}
 .photo-slot{position:relative;height:100%;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:11px;text-align:center;padding:10px;overflow:hidden}
@@ -42,7 +42,7 @@ section{padding:100px 7vw;position:relative}.hero{min-height:100vh;background:ra
 .hanging-polaroid:nth-child(4){transform:rotate(2.6deg);margin-top:14px}
 .hanging-polaroid:nth-child(5){transform:rotate(-2.4deg);margin-top:9px}
 .hanging-polaroid:nth-child(6){transform:rotate(1.9deg);margin-top:4px}
-.hanging-polaroid:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 20px 36px rgba(42,35,20,.2);z-index:5}
+.hanging-polaroid:hover,.hanging-polaroid:nth-child(n):hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 20px 36px rgba(42,35,20,.2);z-index:5}
 .hanging-photo{aspect-ratio:4/5;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:10px;text-align:center;padding:8px;position:relative;overflow:hidden}
 .hanging-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .hanging-caption{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--pine);text-align:center;margin-top:10px;line-height:1.3}
@@ -146,7 +146,7 @@ section{scroll-margin-top:68px;}
   .modalbox p{font-size:13px}
   .close{font-size:28px;right:12px;top:8px;padding:4px 10px}
 }
-@media(hover:none){.btn:hover,.polaroid:hover,.wish:hover,.giftbox:hover,.hanging-polaroid:hover{transform:none}}
+@media(hover:none){.btn:hover,.polaroid:hover,.memory:nth-child(even) .polaroid:hover,.wish:hover,.giftbox:hover,.hanging-polaroid:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -195,7 +195,7 @@ section{scroll-margin-top:68px;}
   <div class="timeline">
     <article class="memory">
       <div class="polaroid" onclick="openMemory('Just Dinner, Just Us','The very first time we went out to eat, just the two of us. Not a date, nothing too serious—just a simple meal that felt surprisingly comfortable and easy.')">
-        <div class="photo"><div><span>🥢</span>images/moment1.jpg</div></div>
+        <div class="photo"><div><span>🥢</span>images/moment1.jpg</div><img src="images/moment1.jpg" alt="Just Dinner, Just Us" onerror="this.style.display='none'"></div>
         <div class="date">FIRST MEAL · NOT A DATE</div>
         <h3>Just Dinner, Just Us</h3>
         <p>Our first meal out together—nothing fancy, just an easy evening.</p>
@@ -205,8 +205,8 @@ section{scroll-margin-top:68px;}
     <article class="memory">
       <div class="polaroid" onclick="openMemory('Clinic Visit, Then Sushi','Your back was hurting, so we went to see the doctor first—and afterward, a quiet Sushiro stop felt like the best small comfort.')">
         <div class="photo-pair">
-          <div class="photo-slot"><div>moment2a.jpg</div></div>
-          <div class="photo-slot"><div>moment2b.jpg</div></div>
+          <div class="photo-slot"><div>moment2a.jpg</div><img src="images/moment2a.jpg" alt="Clinic Visit" onerror="this.style.display='none'"></div>
+          <div class="photo-slot"><div>moment2b.jpg</div><img src="images/moment2b.jpg" alt="Sushiro" onerror="this.style.display='none'"></div>
         </div>
         <div class="date">TAKING CARE · SUSHIRO</div>
         <h3>Clinic Visit, Then Sushi</h3>
@@ -217,8 +217,8 @@ section{scroll-margin-top:68px;}
     <article class="memory">
       <div class="polaroid" onclick="openMemory('The Phone Thief','Someone quietly borrowed my phone and left behind these two frames. Still one of my favorite surprises in my gallery.')">
         <div class="photo-pair">
-          <div class="photo-slot"><div>moment3a.jpg</div></div>
-          <div class="photo-slot"><div>moment3b.jpg</div></div>
+          <div class="photo-slot"><div>moment3a.jpg</div><img src="images/moment3a.jpg" alt="The Phone Thief 1" onerror="this.style.display='none'"></div>
+          <div class="photo-slot"><div>moment3b.jpg</div><img src="images/moment3b.jpg" alt="The Phone Thief 2" onerror="this.style.display='none'"></div>
         </div>
         <div class="date">CAUGHT IN THE ACT · PLAYFUL</div>
         <h3>The Phone Thief</h3>
@@ -229,8 +229,8 @@ section{scroll-margin-top:68px;}
     <article class="memory">
       <div class="polaroid" onclick="openMemory('Our First Repeat Spot','The very first restaurant we came back to a second time. Good ramen, cold soba, and seeing you genuinely enjoy it made the return trip even better.')">
         <div class="photo-pair">
-          <div class="photo-slot"><div>moment4a.jpg</div></div>
-          <div class="photo-slot"><div>moment4b.jpg</div></div>
+          <div class="photo-slot"><div>moment4a.jpg</div><img src="images/moment4a.jpg" alt="First Visit" onerror="this.style.display='none'"></div>
+          <div class="photo-slot"><div>moment4b.jpg</div><img src="images/moment4b.jpg" alt="Second Visit" onerror="this.style.display='none'"></div>
         </div>
         <div class="date">FIRST REPEAT · TWO VISITS</div>
         <h3>First Repeat Spot</h3>
@@ -240,7 +240,7 @@ section{scroll-margin-top:68px;}
 
     <article class="memory">
       <div class="polaroid" onclick="openMemory('Framed in Daylight','Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.')">
-        <div class="photo"><div><span>☀️</span>images/moment5.jpg</div></div>
+        <div class="photo"><div><span>☀️</span>images/moment5.jpg</div><img src="images/moment5.jpg" alt="Framed in Daylight" onerror="this.style.display='none'"></div>
         <div class="date">WINDOW LIGHT · QUIET PAUSE</div>
         <h3>Framed in Daylight</h3>
         <p>A calm afternoon by the window, and your smile on the screen.</p>
@@ -249,7 +249,7 @@ section{scroll-margin-top:68px;}
 
     <article class="memory">
       <div class="polaroid" onclick="openMemory('You Asked for a Photo','I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.')">
-        <div class="photo"><div><span>📸</span>images/moment6.png</div></div>
+        <div class="photo"><div><span>📸</span>images/moment6.png</div><img src="images/moment6.png" alt="You Asked for a Photo" onerror="this.style.display='none'"></div>
         <div class="date">UNEXPECTED INVITE · PHOTOBOOTH</div>
         <h3>You Asked for a Photo</h3>
         <p>I only came to see you—leaving with these made my whole day.</p>
@@ -258,7 +258,7 @@ section{scroll-margin-top:68px;}
 
     <article class="memory">
       <div class="polaroid" onclick="openMemory('A Gift From You','Out of all the little things, this gift you gave me is still something I truly treasure. Thank you for thinking of me.')">
-        <div class="photo"><div><span>🎁</span>images/moment7.jpg</div></div>
+        <div class="photo"><div><span>🎁</span>images/moment7.jpg</div><img src="images/moment7.jpg" alt="A Gift From You" onerror="this.style.display='none'"></div>
         <div class="date">KEEPSAKE · FROM YOU</div>
         <h3>A Gift From You</h3>
         <p>Something you gave me that I genuinely love keeping close.</p>
@@ -278,27 +278,27 @@ section{scroll-margin-top:68px;}
     <div class="string-line"></div>
     <div class="string-row">
       <div class="hanging-polaroid" onclick="openMemory('Snapshot 01','A small moment worth pinning up and smiling back at.')">
-        <div class="hanging-photo"><div>images1.jpg</div></div>
+        <div class="hanging-photo"><div>images1.jpg</div><img src="images/images1.jpg" alt="Snapshot 01" onerror="this.style.display='none'"></div>
         <div class="hanging-caption">Little moment #1</div>
       </div>
       <div class="hanging-polaroid" onclick="openMemory('Snapshot 02','Another quiet piece of our everyday memories.')">
-        <div class="hanging-photo"><div>images2.jpg</div></div>
+        <div class="hanging-photo"><div>images2.jpg</div><img src="images/images2.jpg" alt="Snapshot 02" onerror="this.style.display='none'"></div>
         <div class="hanging-caption">Little moment #2</div>
       </div>
-      <div class="hanging-polaroid" onclick="openMemory('Snapshot 03','Simple days that still feel warm to remember.')">
-        <div class="hanging-photo"><div>images3.jpg</div></div>
-        <div class="hanging-caption">Little moment #3</div>
+      <div class="hanging-polaroid" onclick="openMemory('Twin Mood','Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.')">
+        <div class="hanging-photo"><div>images3.jpg</div><img src="images/images3.jpg" alt="Twin Mood" onerror="this.style.display='none'"></div>
+        <div class="hanging-caption">Twin Mood</div>
       </div>
       <div class="hanging-polaroid" onclick="openMemory('Snapshot 04','Just a frame that made me smile when I saw it again.')">
-        <div class="hanging-photo"><div>images4.jpg</div></div>
+        <div class="hanging-photo"><div>images4.jpg</div><img src="images/images4.jpg" alt="Snapshot 04" onerror="this.style.display='none'"></div>
         <div class="hanging-caption">Little moment #4</div>
       </div>
       <div class="hanging-polaroid" onclick="openMemory('Snapshot 05','One more memory clipped onto the string.')">
-        <div class="hanging-photo"><div>images5.jpg</div></div>
+        <div class="hanging-photo"><div>images5.jpg</div><img src="images/images5.jpg" alt="Snapshot 05" onerror="this.style.display='none'"></div>
         <div class="hanging-caption">Little moment #5</div>
       </div>
       <div class="hanging-polaroid" onclick="openMemory('Snapshot 06','Ending this little line with another gentle smile.')">
-        <div class="hanging-photo"><div>images6.jpg</div></div>
+        <div class="hanging-photo"><div>images6.jpg</div><img src="images/images6.jpg" alt="Snapshot 06" onerror="this.style.display='none'"></div>
         <div class="hanging-caption">Little moment #6</div>
       </div>
     </div>
