@@ -6,57 +6,122 @@
 <title>A Little Christmas for Panda</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
-:root{--pine:#173b32;--pine2:#244b40;--cream:#f7f0e4;--paper:#fffaf1;--wine:#8f3543;--gold:#d7b978;--ink:#27372f;--muted:#7b8177}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans','Noto Sans Thai',sans-serif;overflow-x:hidden}
+:root{
+  --pine:#132e27;
+  --pine2:#1c3d35;
+  --slate:#24383b;
+  --night:#18262b;
+  --cream:#f7f0e4;
+  --paper:#fffaf1;
+  --wine:#8f3543;
+  --gold:#d7b978;
+  --ink:#27372f;
+  --muted:#cfd6cf;
+  --text-light:#e8e4d8;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--text-light);font-family:'DM Sans','Noto Sans Thai',sans-serif;overflow-x:hidden}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:20;transform:translateZ(0);backface-visibility:hidden}
-nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 5vw;background:rgba(23,59,50,.9);backdrop-filter:blur(12px);color:#fff8eb}
+nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 5vw;background:rgba(16,38,32,.9);backdrop-filter:blur(12px);color:#fff8eb;border-bottom:1px solid rgba(215,185,120,.15)}
 .brand{font-family:'Playfair Display',serif;letter-spacing:.04em;font-size:18px;white-space:nowrap}
 .navlinks{display:flex;gap:20px}.navlinks a{color:#f8efdc;text-decoration:none;font-size:12px;opacity:.85;white-space:nowrap}.navlinks a:hover{color:var(--gold)}
 .nav-controls{display:flex;align-items:center;gap:8px}
 .pill-btn{border:1px solid #cdbb8d;background:transparent;color:#fff4df;border-radius:30px;padding:8px 13px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
 .pill-btn:hover{border-color:var(--gold);color:var(--gold)}
-section{padding:100px 7vw;position:relative}.hero{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#356252 0,#173b32 50%,#102b25 100%);color:#fff8eb;display:grid;place-items:center;text-align:center;overflow:hidden;padding-top:120px}
+section{padding:100px 7vw;position:relative}
+.hero{min-height:100vh;background:radial-gradient(ellipse at 50% 42%,#2c5347 0,#15332b 52%,#0d201c 100%);color:#fff8eb;display:grid;place-items:center;text-align:center;overflow:hidden;padding-top:120px}
 .hero:before,.hero:after{content:"✦";position:absolute;color:#d8c28d;opacity:.6;font-size:20px;animation:twinkle 3s infinite alternate}.hero:before{top:22%;left:17%}.hero:after{right:19%;bottom:24%;font-size:28px}
-.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h1,h2,.serif{font-family:'Playfair Display','Noto Sans Thai',serif;font-weight:500}h1{font-size:clamp(46px,8vw,92px);line-height:1.05;margin:18px 0 8px}h1 em{color:#e4c98d;font-weight:500;font-style:italic}.hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 28px;max-width:520px}
-.btn{border:0;border-radius:30px;background:var(--gold);color:#243b31;padding:13px 23px;font:500 12px 'DM Sans','Noto Sans Thai',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0002}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1,h2,.serif{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(46px,8vw,92px);line-height:1.05;margin:18px 0 8px}h1 em{color:#e4c98d;font-weight:500;font-style:italic}
+.hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 28px;max-width:520px}
+.btn{border:0;border-radius:30px;background:var(--gold);color:#20362c;padding:13px 23px;font:500 12px 'DM Sans','Noto Sans Thai',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0003}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
 .hero-art{width:clamp(92px,13vw,138px);height:clamp(92px,13vw,138px);margin:8px auto;color:var(--gold);filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
 .scrollhint{position:absolute;bottom:25px;font-size:10px;letter-spacing:.2em;color:#d6d2c3;opacity:.7}
-.section-head{text-align:center;max-width:650px;margin:0 auto 48px}.section-head .eyebrow{color:var(--wine)}h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:var(--pine)}.section-head p{color:var(--muted);font-size:13px;line-height:1.9}
-.winter{background:#e8e9df;text-align:center;overflow:hidden}.snowglobe{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;margin:30px auto 25px;border:9px solid #fffaf0;background:radial-gradient(circle at 35% 25%,#d5e2d7,#76968a 70%,#496b5f);box-shadow:0 20px 45px #334c3d30;display:grid;place-items:center;position:relative;overflow:hidden}.snowglobe:after{content:"";position:absolute;bottom:0;width:100%;height:32%;background:#f7f2e8;border-radius:50% 50% 0 0}.globe-scene{z-index:1;width:148px;height:126px;color:var(--paper);filter:drop-shadow(0 8px 10px rgba(16,43,37,.35))}.winter p{max-width:550px;margin:0 auto;color:#69756d;font-size:13px;line-height:2}
-.memories{background:var(--paper)}.timeline{max-width:900px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#d9c99f}.memory{width:50%;padding:0 42px 55px 0;position:relative}.memory:nth-child(even){margin-left:50%;padding:0 0 55px 42px}.memory:after{content:"✦";position:absolute;right:-7px;top:18px;color:var(--wine);font-size:14px}.memory:nth-child(even):after{right:auto;left:-7px}
-.polaroid{background:white;padding:12px 12px 18px;box-shadow:0 12px 30px #3a38251a;transform:rotate(-1.5deg);transition:.3s;cursor:pointer}.memory:nth-child(even) .polaroid{transform:rotate(1.5deg)}.polaroid:hover,.memory:nth-child(even) .polaroid:hover{transform:rotate(0) translateY(-5px)}
-.photo{height:230px;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}.photo .fallback-icon{width:28px;height:28px;color:var(--pine);opacity:.75;margin:0 auto 6px;display:block}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:230px;padding:0;background:transparent}
+.section-head{text-align:center;max-width:650px;margin:0 auto 48px}
+.section-head .eyebrow{color:var(--gold)}
+h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
+.section-head p{color:var(--muted);font-size:13px;line-height:1.9}
+
+/* Page 2: Winter World + Detailed Snowglobe */
+.winter{background:linear-gradient(180deg,#122924 0%,#1d3439 60%,#16272c 100%);text-align:center;overflow:hidden}
+.snowglobe-wrap{width:min(310px,76vw);margin:26px auto 22px;position:relative;display:flex;flex-direction:column;align-items:center}
+.snowglobe{width:100%;aspect-ratio:1;border-radius:50%;border:7px solid rgba(255,250,240,.85);background:radial-gradient(circle at 32% 24%,#436773 0%,#223f49 48%,#13252d 100%);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 0 36px rgba(255,250,240,.22);display:grid;place-items:center;position:relative;overflow:hidden}
+.snowglobe:before{content:"";position:absolute;top:9%;left:14%;width:30%;height:14%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));transform:rotate(-28deg);pointer-events:none;z-index:4}
+.globe-scene{position:relative;z-index:2;width:100%;height:100%;display:block}
+.globe-base{width:70%;height:40px;margin-top:-12px;border-radius:8px 8px 18px 18px;background:linear-gradient(180deg,#6e4e35 0%,#4b3322 55%,#332116 100%);box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,235,205,.25);position:relative;z-index:3;display:grid;place-items:center;border:1px solid rgba(215,185,120,.35)}
+.globe-plaque{background:linear-gradient(180deg,#e4c98d,#b6914b);color:#2c1d11;font-family:'Playfair Display',serif;font-style:italic;font-size:11px;letter-spacing:.08em;padding:3px 16px;border-radius:4px;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.winter p{max-width:550px;margin:0 auto;color:#cfd9d4;font-size:13px;line-height:2}
+
+/* Snow inside globe */
+.globe-flake{animation:globeFall linear infinite}
+@keyframes globeFall{
+  0%{transform:translateY(-12px);opacity:0}
+  15%{opacity:.9}
+  85%{opacity:.85}
+  100%{transform:translateY(145px);opacity:0}
+}
+.smoke{animation:smokeRise 4s ease-in-out infinite}
+@keyframes smokeRise{
+  0%{transform:translateY(0) scale(1);opacity:.55}
+  100%{transform:translateY(-16px) scale(1.45);opacity:0}
+}
+
+/* Page 3: Our Little Moments (darker slate-pine background so snow pops) */
+.memories{background:linear-gradient(180deg,#16272c 0%,#1f3533 50%,#182d29 100%)}
+.timeline{max-width:900px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(215,185,120,.45)}
+.memory{width:50%;padding:0 42px 55px 0;position:relative}
+.memory:nth-child(even){margin-left:50%;padding:0 0 55px 42px}
+.memory:after{content:"✦";position:absolute;right:-7px;top:18px;color:var(--gold);font-size:14px}
+.memory:nth-child(even):after{right:auto;left:-7px}
+.polaroid{background:var(--paper);padding:12px 12px 16px;box-shadow:0 16px 36px rgba(0,0,0,.32);transform:rotate(-1.5deg);transition:.3s;cursor:pointer;color:var(--ink)}
+.memory:nth-child(even) .polaroid{transform:rotate(1.5deg)}
+.polaroid:hover,.memory:nth-child(even) .polaroid:hover{transform:rotate(0) translateY(-5px)}
+.photo{height:245px;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}
+.photo .fallback-icon{width:28px;height:28px;color:var(--pine);opacity:.75;margin:0 auto 6px;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:245px;padding:0;background:transparent}
 .photo-slot{position:relative;height:100%;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:11px;text-align:center;padding:10px;overflow:hidden}
 .photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.date{font:11px 'DM Sans','Noto Sans Thai',sans-serif;letter-spacing:.12em;color:var(--wine);margin:15px 3px 4px}.memory h3{font:italic 23px 'Playfair Display','Noto Sans Thai',serif;color:var(--pine);margin:4px 3px}.memory p{font-size:12px;line-height:1.8;color:#72796f;margin:5px 3px}.hint{text-align:center;color:#929286;font-size:11px;margin-top:8px}
+.memory h3{font:italic 21px 'Playfair Display',serif;color:var(--pine);margin:14px 4px 2px;text-align:center}
 
-.string-gallery{background:linear-gradient(180deg,#fffaf1 0%,#f2e9d8 100%);padding:86px 5vw 96px;overflow:hidden}
+/* Page 4: Polaroid String Gallery */
+.string-gallery{background:linear-gradient(180deg,#182d29 0%,#22313a 100%);padding:86px 5vw 96px;overflow:hidden}
 .string-stage{position:relative;max-width:1100px;margin:10px auto 0;padding:34px 10px 10px}
-.string-line{position:absolute;left:0;right:0;top:24px;height:28px;border-top:2px solid #9d8259;border-radius:50%/100% 100% 0 0;opacity:.85;pointer-events:none}
+.string-line{position:absolute;left:0;right:0;top:24px;height:28px;border-top:2px solid #c9ab72;border-radius:50%/100% 100% 0 0;opacity:.85;pointer-events:none}
 .string-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:start;position:relative}
-.hanging-polaroid{background:#fff;padding:8px 8px 18px;box-shadow:0 14px 28px rgba(42,35,20,.14);position:relative;transform-origin:top center;transition:transform .3s ease,box-shadow .3s ease;cursor:pointer}
-.hanging-polaroid:before{content:"";position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:12px;height:22px;background:linear-gradient(180deg,#d8bc84,#b79355);border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.22);z-index:2}
-.hanging-polaroid:after{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:8px;height:2px;background:#7e5f32;z-index:3}
+.hanging-polaroid{background:var(--paper);padding:8px 8px 18px;box-shadow:0 16px 32px rgba(0,0,0,.35);position:relative;transform-origin:top center;transition:transform .3s ease,box-shadow .3s ease;cursor:pointer}
+.hanging-polaroid:before{content:"";position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:12px;height:22px;background:linear-gradient(180deg,#e0c48a,#a88248);border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.3);z-index:2}
+.hanging-polaroid:after{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:8px;height:2px;background:#6d5128;z-index:3}
 .hanging-polaroid:nth-child(1){transform:rotate(-3deg);margin-top:4px}
 .hanging-polaroid:nth-child(2){transform:rotate(2.2deg);margin-top:12px}
 .hanging-polaroid:nth-child(3){transform:rotate(-1.8deg);margin-top:16px}
 .hanging-polaroid:nth-child(4){transform:rotate(2.6deg);margin-top:14px}
 .hanging-polaroid:nth-child(5){transform:rotate(-2.4deg);margin-top:9px}
 .hanging-polaroid:nth-child(6){transform:rotate(1.9deg);margin-top:4px}
-.hanging-polaroid:hover,.hanging-polaroid:nth-child(n):hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 20px 36px rgba(42,35,20,.2);z-index:5}
+.hanging-polaroid:hover,.hanging-polaroid:nth-child(n):hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 22px 40px rgba(0,0,0,.42);z-index:5}
 .hanging-photo{aspect-ratio:4/5;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:10px;text-align:center;padding:8px;position:relative;overflow:hidden}
 .hanging-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.hanging-caption{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:12px;color:var(--pine);text-align:center;margin-top:10px;line-height:1.3}
 
-.letter{background:#e9e2d4}.letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 20px 50px #3d38201c;position:relative}.letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}.letter-card h2{text-align:center;font-style:italic;font-size:40px}.letter-card p{font-size:14px;line-height:2.15;color:#5e665d;position:relative}.sign{font:italic 24px 'Playfair Display','Noto Sans Thai',serif;color:var(--wine);text-align:right;margin-top:30px}
-.wishes{background:var(--pine);color:#fff7e9}.wishes .section-head h2{color:#fff7e9}.wishes .section-head p{color:#d1d8cb}.wish-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1000px;margin:auto}.wish{min-height:175px;border:1px solid #9eae9670;border-radius:100px 100px 18px 18px;padding:24px 12px;text-align:center;background:#ffffff08;cursor:pointer;transition:.25s}.wish:hover{background:#ffffff16;transform:translateY(-6px)}.wish .star{font-size:30px;color:var(--gold)}.wish h3{font-size:13px;font-weight:500;margin:12px 0 6px}.wish p{font-size:10px;color:#d3d9cc;line-height:1.7}
-.gift{background:radial-gradient(ellipse at center,#315a4c,#173b32 70%);color:#fff8e9;text-align:center}.gift .section-head h2{color:#fff8e9}.gift .section-head p{color:#d8dfd3}.giftbox{width:118px;height:118px;display:inline-grid;place-items:center;cursor:pointer;filter:drop-shadow(0 15px 20px #0005);transition:.3s;animation:float 3s ease-in-out infinite;background:none;border:0;color:var(--gold)}.giftbox:hover{transform:scale(1.1) rotate(-4deg)}
+/* Page 5: Letter */
+.letter{background:linear-gradient(180deg,#22313a 0%,#1a2c29 100%)}
+.letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 24px 55px rgba(0,0,0,.35);position:relative;color:var(--ink)}
+.letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}
+.letter-card h2{text-align:center;font-style:italic;font-size:40px;color:var(--pine)}
+.letter-card p{font-size:14px;line-height:2.15;color:#565f56;position:relative}
+.sign{font:italic 24px 'Playfair Display','Noto Sans Thai',serif;color:var(--wine);text-align:right;margin-top:30px}
+
+/* Page 6: Wishes */
+.wishes{background:#132e27;color:#fff7e9}.wishes .section-head h2{color:#fff7e9}.wishes .section-head p{color:#d1d8cb}.wish-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1000px;margin:auto}.wish{min-height:175px;border:1px solid #9eae9670;border-radius:100px 100px 18px 18px;padding:24px 12px;text-align:center;background:#ffffff08;cursor:pointer;transition:.25s}.wish:hover{background:#ffffff16;transform:translateY(-6px)}.wish .star{font-size:30px;color:var(--gold)}.wish h3{font-family:'Playfair Display',serif;font-size:14px;font-weight:500;margin:12px 0 6px}.wish p{font-size:11px;color:#d3d9cc;line-height:1.7}
+
+/* Page 7: Gift */
+.gift{background:radial-gradient(ellipse at center,#2c5246,#112620 72%);color:#fff8e9;text-align:center}.gift .section-head h2{color:#fff8e9}.gift .section-head p{color:#d8dfd3}.giftbox{width:118px;height:118px;display:inline-grid;place-items:center;cursor:pointer;filter:drop-shadow(0 15px 20px #0005);transition:.3s;animation:float 3s ease-in-out infinite;background:none;border:0;color:var(--gold)}.giftbox:hover{transform:scale(1.1) rotate(-4deg)}
 .secret{max-width:640px;margin:28px auto 0;display:none}.secret.show{display:block;animation:reveal .8s both}
-.gift-card{position:relative;background:linear-gradient(160deg,#fffaf0 0%,#f5ebd6 100%);color:var(--ink);border-radius:18px;padding:clamp(28px,5vw,44px);border:1px solid rgba(215,185,120,.75);box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
+.gift-card{position:relative;background:linear-gradient(160deg,#fffaf0 0%,#f5ebd6 100%);color:var(--ink);border-radius:18px;padding:clamp(28px,5vw,44px);border:1px solid rgba(215,185,120,.75);box-shadow:0 24px 60px rgba(0,0,0,.38);text-align:center}
 .gift-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(215,185,120,.55);border-radius:12px;pointer-events:none}
 .gift-card-ornament{color:var(--wine);letter-spacing:.26em;font-size:11px;text-transform:uppercase;position:relative}
-.gift-card-title{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 6px;position:relative}
+.gift-card-title{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 6px;position:relative}
 .gift-card-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c6d33;margin-bottom:20px;position:relative}
 .gift-card-divider{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;position:relative}
 .gift-card-copy{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.65;color:#2c4038;max-width:490px;margin:0 auto 14px;position:relative}
@@ -64,15 +129,15 @@ section{padding:100px 7vw;position:relative}.hero{min-height:100vh;background:ra
 .gift-card-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(143,53,67,.18);font-size:12px;color:#5c665d;position:relative;flex-wrap:wrap}
 .gift-card-sig{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:20px;color:var(--wine)}
 .no-pressure{font-size:12px;color:#cfd8cc;margin-top:18px}
-footer{background:#102b25;color:#d8d7c9;text-align:center;padding:35px 15px;font-size:11px;line-height:2}footer strong{font:italic 20px 'Playfair Display','Noto Sans Thai',serif;color:#e4c98d}
-.modal{position:fixed;inset:0;background:#101b18c9;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;background:var(--paper);padding:35px;border-radius:12px;text-align:center;position:relative}.modalbox h3{font:italic 30px 'Playfair Display','Noto Sans Thai',serif;color:var(--pine)}.modalbox p{font-size:13px;line-height:2;color:#6b746a}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px;cursor:pointer}
+footer{background:#0c1c18;color:#d8d7c9;text-align:center;padding:35px 15px;font-size:11px;line-height:2}footer strong{font:italic 20px 'Playfair Display',serif;color:#e4c98d}
+.modal{position:fixed;inset:0;background:#0a1412d6;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;background:var(--paper);color:var(--ink);padding:35px;border-radius:12px;text-align:center;position:relative}.modalbox h3{font:italic 28px 'Playfair Display',serif;color:var(--pine);margin:12px 0 8px}.modalbox p{font-size:13px;line-height:2;color:#5e675e}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes twinkle{to{opacity:.15;transform:scale(.7)}}@keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(max-width:1024px){
   .string-row{grid-template-columns:repeat(3,1fr);gap:24px 18px}
   .string-line{display:none}
   .hanging-polaroid:nth-child(n){margin-top:0}
 }
-@media(max-width:700px){.navlinks{display:none}section{padding:85px 6vw}.timeline:before{left:8px}.memory,.memory:nth-child(even){width:100%;margin-left:0;padding:0 0 35px 30px}.memory:after,.memory:nth-child(even):after{left:1px;right:auto}.photo,.photo-pair{height:210px}.wish-grid{grid-template-columns:repeat(2,1fr)}.wish:last-child{grid-column:1/-1}.letter-card{padding:30px 25px}}
+@media(max-width:700px){.navlinks{display:none}section{padding:85px 6vw}.timeline:before{left:8px}.memory,.memory:nth-child(even){width:100%;margin-left:0;padding:0 0 35px 30px}.memory:after,.memory:nth-child(even):after{left:1px;right:auto}.photo,.photo-pair{height:220px}.wish-grid{grid-template-columns:repeat(2,1fr)}.wish:last-child{grid-column:1/-1}.letter-card{padding:30px 25px}}
 
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;}
 body{min-width:320px;touch-action:pan-y;}
@@ -91,9 +156,10 @@ section{scroll-margin-top:68px;}
   .timeline:before{display:none}
   .memory,.memory:nth-child(even){flex:0 0 min(86vw,360px);width:auto;margin:0;padding:0;scroll-snap-align:center}
   .memory:after,.memory:nth-child(even):after{display:none}
-  .polaroid,.memory:nth-child(even) .polaroid{height:100%;transform:none;padding:10px 10px 16px;border-radius:3px}
+  .polaroid,.memory:nth-child(even) .polaroid{height:100%;transform:none;padding:10px 10px 14px;border-radius:3px}
   .string-gallery{padding:64px 18px 72px}
   .string-row{grid-template-columns:repeat(2,1fr);gap:24px 12px}
+  .hanging-polaroid{padding:6px 6px 14px}
   .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .wish:last-child{grid-column:1/-1;max-width:calc(50% - 5px);justify-self:center;width:100%}
   .gift-card-meta{flex-direction:column;text-align:center}
@@ -105,14 +171,14 @@ section{scroll-margin-top:68px;}
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <nav>
-  <div class="brand" data-i18n="brand">✦ A Little Christmas</div>
+  <div class="brand">✦ A Little Christmas</div>
   <div class="navlinks">
-    <a href="#winter" data-i18n="nav_winter">Winter</a>
-    <a href="#memories" data-i18n="nav_memories">Our Moments</a>
-    <a href="#snapshots" data-i18n="nav_snapshots">Snapshots</a>
-    <a href="#letter" data-i18n="nav_letter">A Letter</a>
-    <a href="#wishes" data-i18n="nav_wishes">Wishes</a>
-    <a href="#surprise" data-i18n="nav_surprise">Surprise</a>
+    <a href="#winter">Winter</a>
+    <a href="#memories">Our Moments</a>
+    <a href="#snapshots">Snapshots</a>
+    <a href="#letter">A Letter</a>
+    <a href="#wishes">Wishes</a>
+    <a href="#surprise">Surprise</a>
   </div>
   <div class="nav-controls">
     <button class="pill-btn" id="langBtn" type="button">TH</button>
@@ -122,8 +188,8 @@ section{scroll-margin-top:68px;}
 
 <section class="hero" id="home">
   <div>
-    <div class="eyebrow" data-i18n="hero_eyebrow">December · A little gift made with care</div>
-    <h1 data-i18n-html="hero_title">A Little Christmas<br><em>for Panda</em></h1>
+    <div class="eyebrow">December · A little gift made with care</div>
+    <h1>A Little Christmas<br><em>for Panda</em></h1>
     <svg class="hero-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
       <path d="M60 12L36 46h12L28 74h16L22 98h76L76 74h16L72 46h12L60 12z" fill="rgba(215,185,120,0.16)"/>
       <path d="M60 98v14M46 112h28" stroke-linecap="round"/>
@@ -131,44 +197,112 @@ section{scroll-margin-top:68px;}
       <circle cx="48" cy="72" r="3" fill="#e4c98d" stroke="none"/>
       <circle cx="72" cy="84" r="3" fill="#fff8eb" stroke="none"/>
     </svg>
-    <p data-i18n-html="hero_sub">Peeyada<br>Kliengklao</p>
-    <button class="btn" type="button" onclick="document.querySelector('#winter').scrollIntoView()" data-i18n="hero_cta">Open your little world ✦</button>
+    <p data-i18n-html="hero_sub">Some moments are small, some are unforgettable.<br>Here is a little place made just for you.</p>
+    <button class="btn" type="button" onclick="document.querySelector('#winter').scrollIntoView()">Open your little world ✦</button>
   </div>
-  <div class="scrollhint" data-i18n="scroll_hint">SCROLL TO EXPLORE · ↓</div>
+  <div class="scrollhint">SCROLL TO EXPLORE · ↓</div>
 </section>
 
 <section class="winter" id="winter">
   <div class="section-head">
-    <div class="eyebrow" data-i18n="winter_eyebrow">A quiet winter night</div>
-    <h2 data-i18n="winter_title">A Little Winter World</h2>
+    <div class="eyebrow">A quiet winter night</div>
+    <h2>A Little Winter World</h2>
     <p data-i18n="winter_desc">On cold evenings, I hope there is always a soft light keeping your world warm.</p>
   </div>
-  <div class="snowglobe">
-    <svg class="globe-scene" viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M36 98V66l28-20 28 20v32H36z" fill="#fffaf1"/>
-      <path d="M31 69l33-24 33 24" stroke="#d7b978" stroke-width="3" stroke-linecap="round"/>
-      <rect x="57" y="76" width="14" height="22" fill="#e8e9df"/>
-      <path d="M114 98l-14-34 14-12 14 12-14 34z" fill="rgba(215,185,120,0.45)" stroke="#d7b978"/>
-      <line x1="20" y1="98" x2="140" y2="98" stroke="#d7b978" stroke-linecap="round"/>
-    </svg>
+  <div class="snowglobe-wrap">
+    <div class="snowglobe">
+      <svg class="globe-scene" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#fff4cc" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Moon & Stars -->
+        <circle cx="170" cy="64" r="34" fill="url(#moonGlow)"/>
+        <path d="M172 48a16 16 0 1 0 14 23 13 13 0 1 1-14-23z" fill="#fff3c4"/>
+        <circle cx="62" cy="58" r="1.8" fill="#fff8e1"/>
+        <circle cx="96" cy="42" r="1.3" fill="#fff8e1"/>
+        <circle cx="132" cy="52" r="1.6" fill="#fff8e1"/>
+        <circle cx="198" cy="96" r="1.5" fill="#fff8e1"/>
+        <circle cx="44" cy="92" r="1.2" fill="#fff8e1"/>
+
+        <!-- Distant pine hills -->
+        <path d="M-10 176 Q60 132 130 162 T250 158 L250 240 L-10 240 Z" fill="#2c4c54" opacity="0.7"/>
+        <path d="M-10 182 Q75 154 150 176 T250 172 L250 240 L-10 240 Z" fill="#e6ecf0"/>
+        <path d="M-10 194 Q120 174 250 196 L250 240 L-10 240 Z" fill="#fffaf2"/>
+
+        <!-- Chimney smoke -->
+        <circle class="smoke" cx="116" cy="100" r="4" fill="#eef4f5" style="animation-delay:0s"/>
+        <circle class="smoke" cx="122" cy="90" r="5" fill="#eef4f5" style="animation-delay:1.3s"/>
+        <circle class="smoke" cx="118" cy="79" r="3.5" fill="#eef4f5" style="animation-delay:2.6s"/>
+
+        <!-- Cozy Cabin -->
+        <rect x="110" y="102" width="10" height="22" rx="1" fill="#6b4432"/>
+        <rect x="74" y="128" width="58" height="44" rx="2" fill="#7c5238"/>
+        <path d="M66 130 L103 98 L140 130 Z" fill="#4f3324"/>
+        <!-- Snow on roof -->
+        <path d="M64 130 L103 96 L142 130 L134 132 L103 105 L72 132 Z" fill="#fffaf2"/>
+        <!-- Door -->
+        <rect x="97" y="148" width="12" height="24" rx="1" fill="#3e261a"/>
+        <!-- Warm windows -->
+        <rect x="81" y="140" width="10" height="12" rx="1" fill="#ffd98a"/>
+        <rect x="115" y="140" width="10" height="12" rx="1" fill="#ffd98a"/>
+        <path d="M86 140v12M81 146h10M120 140v12M115 146h10" stroke="#5b3a29" stroke-width="1"/>
+        <!-- Window glow -->
+        <circle cx="86" cy="146" r="14" fill="#ffcf70" opacity="0.22"/>
+        <circle cx="120" cy="146" r="14" fill="#ffcf70" opacity="0.22"/>
+
+        <!-- Pine trees -->
+        <g transform="translate(36,118)">
+          <rect x="13" y="44" width="6" height="14" fill="#4a3022"/>
+          <polygon points="16,4 3,28 29,28" fill="#1e4d40"/>
+          <polygon points="16,16 0,46 32,46" fill="#173e34"/>
+          <polygon points="16,4 11,13 21,13" fill="#fffaf2"/>
+        </g>
+        <g transform="translate(152,108)">
+          <rect x="15" y="54" width="6" height="16" fill="#4a3022"/>
+          <polygon points="18,4 4,30 32,30" fill="#215546"/>
+          <polygon points="18,18 2,44 34,44" fill="#184237"/>
+          <polygon points="18,32 0,58 36,58" fill="#14362d"/>
+          <polygon points="18,4 12,14 24,14" fill="#fffaf2"/>
+          <circle cx="18" cy="3" r="2.2" fill="#e4c98d"/>
+        </g>
+
+        <!-- Lamp post -->
+        <line x1="145" y1="142" x2="145" y2="178" stroke="#2c2a28" stroke-width="2.5"/>
+        <circle cx="145" cy="140" r="12" fill="#ffd98a" opacity="0.32"/>
+        <circle cx="145" cy="140" r="3.6" fill="#fff1bd"/>
+
+        <!-- Inside snow flakes -->
+        <circle class="globe-flake" cx="55" cy="20" r="2" fill="#fff" style="animation-duration:5.5s;animation-delay:0s"/>
+        <circle class="globe-flake" cx="88" cy="10" r="1.5" fill="#fff" style="animation-duration:6.5s;animation-delay:1.2s"/>
+        <circle class="globe-flake" cx="122" cy="18" r="2.1" fill="#fff" style="animation-duration:5.8s;animation-delay:2.1s"/>
+        <circle class="globe-flake" cx="158" cy="14" r="1.7" fill="#fff" style="animation-duration:6.2s;animation-delay:0.8s"/>
+        <circle class="globe-flake" cx="185" cy="24" r="2" fill="#fff" style="animation-duration:5.2s;animation-delay:2.9s"/>
+        <circle class="globe-flake" cx="72" cy="26" r="1.4" fill="#fff" style="animation-duration:7s;animation-delay:3.4s"/>
+      </svg>
+    </div>
+    <div class="globe-base">
+      <div class="globe-plaque">Winter · 2026</div>
+    </div>
   </div>
   <p data-i18n-html="winter_note">Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.</p>
 </section>
 
 <section class="memories" id="memories">
   <div class="section-head">
-    <div class="eyebrow" data-i18n="mem_eyebrow">The little things we keep</div>
-    <h2 data-i18n="mem_title">Our Little Moments</h2>
-    <p data-i18n-html="mem_desc">Every story has a beginning, and some memories carry more warmth than we realize.<br>Tap any card to read the note behind it.</p>
+    <div class="eyebrow">The little things we keep</div>
+    <h2>Our Little Moments</h2>
+    <p data-i18n-html="mem_desc">Tap any card to read the note behind it.</p>
   </div>
   <div class="timeline" id="timeline"></div>
-  <div class="hint" data-i18n-html="mem_hint">Place your converted images in an <code>images/</code> folder next to this HTML file before publishing.</div>
 </section>
 
 <section class="string-gallery" id="snapshots">
   <div class="section-head">
-    <div class="eyebrow" data-i18n="snap_eyebrow">Hung up to keep</div>
-    <h2 data-i18n="snap_title">Little Snapshots</h2>
+    <div class="eyebrow">Hung up to keep</div>
+    <h2>Little Snapshots</h2>
     <p data-i18n="snap_desc">A few extra frames clipped on a string—just little moments worth keeping around.</p>
   </div>
   <div class="string-stage">
@@ -179,11 +313,11 @@ section{scroll-margin-top:68px;}
 
 <section class="letter" id="letter">
   <div class="section-head">
-    <div class="eyebrow" data-i18n="letter_eyebrow">A few words from the heart</div>
-    <h2 data-i18n="letter_title">A Letter for You</h2>
+    <div class="eyebrow">A few words from the heart</div>
+    <h2>A Letter for You</h2>
   </div>
   <div class="letter-card">
-    <h2 data-i18n="letter_greeting">Dear Panda,</h2>
+    <h2>Dear Panda,</h2>
     <p data-i18n="letter_p1">Merry Christmas.</p>
     <p data-i18n="letter_p2">I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.</p>
     <p data-i18n="letter_p3">Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.</p>
@@ -196,8 +330,8 @@ section{scroll-margin-top:68px;}
 
 <section class="wishes" id="wishes">
   <div class="section-head">
-    <div class="eyebrow" data-i18n="wish_eyebrow">Five little wishes</div>
-    <h2 data-i18n="wish_title">My Wishes for You</h2>
+    <div class="eyebrow">Five little wishes</div>
+    <h2>My Wishes for You</h2>
     <p data-i18n="wish_desc">Tap each star to open a small wish.</p>
   </div>
   <div class="wish-grid" id="wishGrid"></div>
@@ -205,8 +339,8 @@ section{scroll-margin-top:68px;}
 
 <section class="gift" id="surprise">
   <div class="section-head">
-    <div class="eyebrow" data-i18n="gift_eyebrow">One last little thing</div>
-    <h2 data-i18n="gift_title">A Special Surprise</h2>
+    <div class="eyebrow">One last little thing</div>
+    <h2>A Special Surprise</h2>
     <p data-i18n="gift_desc">Tap the gift box to open a small Christmas card you can keep.</p>
   </div>
   <button class="giftbox" type="button" aria-label="Open Christmas gift card" aria-expanded="false" onclick="toggleGiftCard(this)">
@@ -220,9 +354,9 @@ section{scroll-margin-top:68px;}
 
   <div class="secret" id="secret">
     <div class="gift-card" id="giftCard">
-      <div class="gift-card-ornament" data-i18n="card_ornament">✦   Christmas Gift Card   ✦</div>
-      <h3 class="gift-card-title" data-i18n="card_title">For Panda</h3>
-      <div class="gift-card-sub" data-i18n="card_sub">Your Choice · No Strings Attached</div>
+      <div class="gift-card-ornament">✦   Christmas Gift Card   ✦</div>
+      <h3 class="gift-card-title">For Panda</h3>
+      <div class="gift-card-sub">Your Choice · No Strings Attached</div>
       <div class="gift-card-divider"></div>
       <p class="gift-card-copy" data-i18n="card_copy">“I want to give you something that makes you happy. You get to choose.”</p>
       <p class="gift-card-note" data-i18n="card_note">Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.</p>
@@ -236,15 +370,15 @@ section{scroll-margin-top:68px;}
 </section>
 
 <footer>
-  <strong data-i18n="footer_title">A Little Christmas for Panda</strong><br>
+  <strong>A Little Christmas for Panda</strong><br>
   <span data-i18n="footer_sub">Made with warmth, care, and a little bit of magic.</span><br>
-  <span data-i18n="footer_meta">December 2026 · From Palm ♡</span>
+  <span>December 2026 · From Palm ♡</span>
 </footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeMemory()">
   <div class="modalbox">
     <button class="close" type="button" aria-label="Close" onclick="closeMemory()">×</button>
-    <div style="color:#b28c50" data-i18n="modal_tag">✦ A LITTLE MEMORY ✦</div>
+    <div style="color:#b28c50">✦ A LITTLE MEMORY ✦</div>
     <h3 id="modalTitle"></h3>
     <p id="modalText"></p>
     <button class="btn" type="button" onclick="closeMemory()" data-i18n="modal_btn">Keep this moment</button>
@@ -254,23 +388,12 @@ section{scroll-margin-top:68px;}
 <script>
 const I18N = {
   en: {
-    brand: '✦ A Little Christmas',
-    nav_winter: 'Winter', nav_memories: 'Our Moments', nav_snapshots: 'Snapshots', nav_letter: 'A Letter', nav_wishes: 'Wishes', nav_surprise: 'Surprise',
     lang_btn: 'TH',
-    hero_eyebrow: 'December · A little gift made with care',
-    hero_title: 'A Little Christmas<br><em>for Panda</em>',
     hero_sub: 'Some moments are small, some are unforgettable.<br>Here is a little place made just for you.',
-    hero_cta: 'Open your little world ✦',
-    scroll_hint: 'SCROLL TO EXPLORE · ↓',
-    winter_eyebrow: 'A quiet winter night', winter_title: 'A Little Winter World',
     winter_desc: 'On cold evenings, I hope there is always a soft light keeping your world warm.',
     winter_note: 'Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.',
-    mem_eyebrow: 'The little things we keep', mem_title: 'Our Little Moments',
-    mem_desc: 'Every story has a beginning, and some memories carry more warmth than we realize.<br>Tap any card to read the note behind it.',
-    mem_hint: 'Place your converted images in an <code>images/</code> folder next to this HTML file before publishing.',
-    snap_eyebrow: 'Hung up to keep', snap_title: 'Little Snapshots',
+    mem_desc: 'Tap any card to read the note behind it.',
     snap_desc: 'A few extra frames clipped on a string—just little moments worth keeping around.',
-    letter_eyebrow: 'A few words from the heart', letter_title: 'A Letter for You', letter_greeting: 'Dear Panda,',
     letter_p1: 'Merry Christmas.',
     letter_p2: 'I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.',
     letter_p3: 'Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.',
@@ -278,35 +401,25 @@ const I18N = {
     letter_p5: 'I do not need to rush or predict what comes next. I am simply grateful to know you, and whenever I see you happy, I feel genuinely glad for you.',
     letter_p6: 'Wishing you steady peace, small joys, and days that treat you gently in the year ahead.',
     letter_sign: 'With warmth, Palm ♡',
-    wish_eyebrow: 'Five little wishes', wish_title: 'My Wishes for You', wish_desc: 'Tap each star to open a small wish.',
-    gift_eyebrow: 'One last little thing', gift_title: 'A Special Surprise', gift_desc: 'Tap the gift box to open a small Christmas card you can keep.',
-    card_ornament: '✦   Christmas Gift Card   ✦', card_title: 'For Panda', card_sub: 'Your Choice · No Strings Attached',
+    wish_desc: 'Tap each star to open a small wish.',
+    gift_desc: 'Tap the gift box to open a small Christmas card you can keep.',
     card_copy: '“I want to give you something that makes you happy. You get to choose.”',
     card_note: 'Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.',
-    card_valid: 'Valid: Whenever you feel like it · December 2026', card_sig: 'With care, Palm ♡',
+    card_valid: 'Valid: Whenever you feel like it · December 2026',
+    card_sig: 'With care, Palm ♡',
     no_pressure: 'No need to reply right away—just keep this if you like it.',
-    footer_title: 'A Little Christmas for Panda', footer_sub: 'Made with warmth, care, and a little bit of magic.', footer_meta: 'December 2026 · From Palm ♡',
-    modal_tag: '✦ A LITTLE MEMORY ✦', modal_btn: 'Keep this moment',
-    music_on: '♫ Music: On', music_off: '♫ Music: Off'
+    footer_sub: 'Made with warmth, care, and a little bit of magic.',
+    modal_btn: 'Keep this moment',
+    music_on: '♫ Music: On',
+    music_off: '♫ Music: Off'
   },
   th: {
-    brand: '✦ คริสต์มาสเล็ก ๆ',
-    nav_winter: 'ฤดูหนาว', nav_memories: 'โมเมนต์ของเรา', nav_snapshots: 'ภาพแขวน', nav_letter: 'จดหมาย', nav_wishes: 'คำอวยพร', nav_surprise: 'เซอร์ไพรส์',
     lang_btn: 'EN',
-    hero_eyebrow: 'ธันวาคม · ของขวัญเล็ก ๆ ที่ตั้งใจทำให้',
-    hero_title: 'คริสต์มาสเล็ก ๆ<br><em>แด่แพนด้า</em>',
     hero_sub: 'บางเรื่องเล็กน้อย แต่บางโมเมนต์ก็จำได้ไม่ลืม<br>พื้นที่เล็ก ๆ หน้านี้ทำไว้ให้แพนด้าโดยเฉพาะ',
-    hero_cta: 'เปิดโลกเล็ก ๆ ของคุณ ✦',
-    scroll_hint: 'เลื่อนลงเพื่อดูต่อ · ↓',
-    winter_eyebrow: 'ค่ำคืนฤดูหนาวที่เงียบสงบ', winter_title: 'โลกฤดูหนาวใบเล็ก',
     winter_desc: 'ในคืนที่อากาศเย็น ขอให้มีแสงนุ่ม ๆ คอยทำให้โลกของแพนด้าอุ่นอยู่เสมอ',
     winter_note: 'หายใจช้า ๆ แล้วปล่อยให้หิมะโปรยลงมาสักพักนะ<br>ขอให้คืนนี้เบาและสบายใจสำหรับแพนด้า',
-    mem_eyebrow: 'เรื่องเล็ก ๆ ที่ยังเก็บไว้', mem_title: 'โมเมนต์เล็ก ๆ ของเรา',
-    mem_desc: 'ทุกเรื่องมีจุดเริ่มต้น และบางความทรงจำก็อบอุ่นกว่าที่คิด<br>แตะที่การ์ดเพื่ออ่านบันทึกข้างในได้เลย',
-    mem_hint: 'วางไฟล์รูปที่แปลงแล้วไว้ในโฟลเดอร์ <code>images/</code> ข้างไฟล์ HTML ก่อนอัปโหลด',
-    snap_eyebrow: 'หนีบเก็บไว้ดู', snap_title: 'ภาพเล็ก ๆ บนเชือก',
-    snap_desc: 'อีกไม่กี่เฟรมที่อยากแขวนเก็บไว้ เป็นความทรงจำน่ารัก ๆ ที่นึกถึงทีไรก็ยิ้ม',
-    letter_eyebrow: 'ถ้อยคำจากใจ', letter_title: 'จดหมายถึงแพนด้า', letter_greeting: 'ถึงแพนด้า,',
+    mem_desc: 'แตะที่การ์ดเพื่ออ่านโน้ตข้างในได้เลย',
+    snap_desc: 'อีกไม่กี่เฟรมที่อยากหนีบเก็บไว้ เป็นความทรงจำน่ารัก ๆ ที่นึกถึงทีไรก็ยิ้ม',
     letter_p1: 'สุขสันต์วันคริสต์มาสนะ',
     letter_p2: 'ไม่รู้ว่ามุมเล็ก ๆ บนหน้าเว็บนี้จะทำให้วันของแพนด้าสว่างขึ้นได้แค่ไหน แต่แค่ทำให้ยิ้มได้เบา ๆ สักครั้งก็เกินพอแล้ว',
     letter_p3: 'ขอบคุณที่เป็นส่วนหนึ่งของความทรงจำดี ๆ หลายอย่าง แค่การคุยธรรมดาหรือทักทายกันในแต่ละวันก็มีความหมายมากแล้ว',
@@ -314,92 +427,73 @@ const I18N = {
     letter_p5: 'ไม่ต้องรีบหรือคาดเดาอะไรล่วงหน้า แค่ดีใจที่ได้รู้จัก และเวลาเห็นแพนด้ามีความสุขก็พลอยดีใจตามไปด้วยจริง ๆ',
     letter_p6: 'ขอให้ปีต่อจากนี้มีความสงบ ความสุขเล็ก ๆ และวันที่อ่อนโยนกับแพนด้าเสมอ',
     letter_sign: 'ด้วยความอบอุ่น, ปาล์ม ♡',
-    wish_eyebrow: 'ห้าคำอวยพรเล็ก ๆ', wish_title: 'คำอวยพรจากผม', wish_desc: 'แตะที่แต่ละดวงดาวเพื่อเปิดอ่านคำอวยพร',
-    gift_eyebrow: 'สิ่งสุดท้ายเล็ก ๆ', gift_title: 'เซอร์ไพรส์พิเศษ', gift_desc: 'แตะที่กล่องของขวัญเพื่อเปิดการ์ดคริสต์มาสเก็บไว้',
-    card_ornament: '✦   การ์ดของขวัญคริสต์มาส   ✦', card_title: 'แด่แพนด้า', card_sub: 'ตามใจแพนด้าเลย · ไม่มีเงื่อนไข',
+    wish_desc: 'แตะที่แต่ละดวงดาวเพื่อเปิดอ่านคำอวยพร',
+    gift_desc: 'แตะที่กล่องของขวัญเพื่อเปิดการ์ดคริสต์มาสเก็บไว้',
     card_copy: '“อยากให้อะไรที่ทำให้แพนด้ามีความสุข แพนด้าเป็นคนเลือกเองนะ”',
     card_note: 'จะเป็นของอร่อย หนังสือ ค่ำคืนสบาย ๆ หรือของที่เล็งไว้นานแล้ว เลือกสิ่งที่ใช่สำหรับแพนด้าได้เลย ตอนไหนก็ได้ที่อยากได้',
-    card_valid: 'ใช้ได้: ตอนไหนที่อยากใช้ · ธันวาคม 2026', card_sig: 'ด้วยความห่วงใย, ปาล์ม ♡',
+    card_valid: 'ใช้ได้: ตอนไหนที่อยากใช้ · ธันวาคม 2026',
+    card_sig: 'ด้วยความห่วงใย, ปาล์ม ♡',
     no_pressure: 'ไม่ต้องรีบตอบกลับทันทีนะ เก็บไว้ดูเล่นได้เลยถ้าชอบ',
-    footer_title: 'คริสต์มาสเล็ก ๆ แด่แพนด้า', footer_sub: 'ทำด้วยความอบอุ่น ความตั้งใจ และความมหัศจรรย์เล็ก ๆ', footer_meta: 'ธันวาคม 2026 · จากปาล์ม ♡',
-    modal_tag: '✦ ความทรงจำเล็ก ๆ ✦', modal_btn: 'เก็บโมเมนต์นี้ไว้',
-    music_on: '♫ เพลง: เปิด', music_off: '♫ เพลง: ปิด'
+    footer_sub: 'ทำด้วยความอบอุ่น ความตั้งใจ และความมหัศจรรย์เล็ก ๆ',
+    modal_btn: 'เก็บโมเมนต์นี้ไว้',
+    music_on: '♫ เพลง: เปิด',
+    music_off: '♫ เพลง: ปิด'
   }
 };
 
 const MOMENTS = [
   {
     type: 'single', src: 'images/moment1.jpg', alt: 'Just Dinner, Just Us', icon: 'meal',
-    date: { en: 'FIRST MEAL · NOT A DATE', th: 'มื้อแรก · ไม่ใช่เดท' },
-    title: { en: 'Just Dinner, Just Us', th: 'แค่กินข้าวกันสองคน' },
-    short: { en: 'Our first meal out together—nothing fancy, just an easy evening.', th: 'มื้อแรกที่ออกไปกินด้วยกัน ไม่หวือหวา แค่เป็นเย็นที่สบายใจ' },
+    title: 'Just Dinner, Just Us',
     note: { en: 'The very first time we went out to eat, just the two of us. Not a date, nothing too serious—just a simple meal that felt surprisingly comfortable and easy.', th: 'ครั้งแรกที่ออกไปกินข้าวด้วยกันแค่สองคน ไม่ได้นับเป็นเดท ไม่ได้จริงจังอะไร แค่เป็นมื้อเรียบ ๆ ที่สบายใจกว่าที่คิด' }
   },
   {
-    type: 'pair',
-    srcs: ['images/moment2a.jpg', 'images/moment2b.jpg'],
-    alts: ['Clinic Visit', 'Sushiro'],
-    date: { en: 'TAKING CARE · SUSHIRO', th: 'ดูแลกัน · ซูชิโระ' },
-    title: { en: 'Clinic Visit, Then Sushi', th: 'หาหมอเสร็จ แล้วต่อซูชิโระ' },
-    short: { en: 'From checking your back to sharing plates at Sushiro.', th: 'จากเช็กอาการปวดหลัง ไปต่อจานเล็ก ๆ ที่ซูชิโระ' },
+    type: 'pair', srcs: ['images/moment2a.jpg', 'images/moment2b.jpg'], alts: ['Clinic Visit', 'Sushiro'],
+    title: 'Clinic Visit, Then Sushi',
     note: { en: 'Your back was hurting, so we went to see the doctor first—and afterward, a quiet Sushiro stop felt like the best small comfort.', th: 'ตอนนั้นแพนด้าปวดหลังเลยไปหาหมอก่อน แล้วแวะซูชิโระต่อ เป็นความสบายใจเล็ก ๆ ที่ดีมาก' }
   },
   {
-    type: 'pair',
-    srcs: ['images/moment3a.jpg', 'images/moment3b.jpg'],
-    alts: ['The Phone Thief 1', 'The Phone Thief 2'],
-    date: { en: 'CAUGHT IN THE ACT · PLAYFUL', th: 'แอบถ่าย · ขี้เล่น' },
-    title: { en: 'The Phone Thief', th: 'จอมแอบถ่าย' },
-    short: { en: 'A sneaky camera takeover that left behind the cutest surprise.', th: 'แอบหยิบกล้องไปถ่ายทิ้งไว้ เป็นเซอร์ไพรส์ที่น่ารักมาก' },
+    type: 'pair', srcs: ['images/moment3a.jpg', 'images/moment3b.jpg'], alts: ['The Phone Thief 1', 'The Phone Thief 2'],
+    title: 'The Phone Thief',
     note: { en: 'Someone quietly borrowed my phone and left behind these two frames. Still one of my favorite surprises in my gallery.', th: 'มีคนแอบเอาโทรศัพท์ไปถ่ายทิ้งไว้สองรูปนี้ ยังเป็นหนึ่งในเซอร์ไพรส์ที่ชอบที่สุดในเครื่อง' }
   },
   {
-    type: 'pair',
-    srcs: ['images/moment4a.jpg', 'images/moment4b.jpg'],
-    alts: ['First Visit', 'Second Visit'],
-    date: { en: 'FIRST REPEAT · TWO VISITS', th: 'ร้านซ้ำร้านแรก · 2 รอบ' },
-    title: { en: 'First Repeat Spot', th: 'ร้านซ้ำร้านแรกของเรา' },
-    short: { en: 'The first place we liked enough to come back for round two.', th: 'ร้านแรกที่ติดใจจนกลับมากินซ้ำรอบสอง' },
+    type: 'pair', srcs: ['images/moment4a.jpg', 'images/moment4b.jpg'], alts: ['First Visit', 'Second Visit'],
+    title: 'First Repeat Spot',
     note: { en: 'The very first restaurant we came back to a second time. Good ramen, cold soba, and seeing you genuinely enjoy it made the return trip even better.', th: 'ร้านแรกที่กลับมากินซ้ำรอบสอง ราเมง โซบะเย็น แล้วเห็นแพนด้าเอ็นจอยยิ่งทำให้มื้อนั้นดีขึ้นไปอีก' }
   },
   {
     type: 'single', src: 'images/moment5.jpg', alt: 'Framed in Daylight', icon: 'sun',
-    date: { en: 'WINDOW LIGHT · QUIET PAUSE', th: 'แสงริมหน้าต่าง · พักใจ' },
-    title: { en: 'Framed in Daylight', th: 'กรอบแสงยามบ่าย' },
-    short: { en: 'A calm afternoon by the window, and your smile on the screen.', th: 'บ่ายสงบ ๆ ริมหน้าต่าง กับรอยยิ้มที่อยู่ในเฟรม' },
+    title: 'Framed in Daylight',
     note: { en: 'Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.', th: 'แสงนุ่ม ๆ ผ่านกระจก จังหวะพักใจกลางวัน และรอยยิ้มที่ติดอยู่ในภาพ' }
   },
   {
     type: 'single', src: 'images/moment6.png', alt: 'You Asked for a Photo', icon: 'camera',
-    date: { en: 'UNEXPECTED INVITE · PHOTOBOOTH', th: 'คำชวนที่ไม่ทันตั้งตัว · โฟโต้บูธ' },
-    title: { en: 'You Asked for a Photo', th: 'แพนด้าชวนถ่ายรูป' },
-    short: { en: 'I only came to see you—leaving with these made my whole day.', th: 'ตอนแรกแค่อยากเจอเฉย ๆ ได้รูปกลับมาก็ดีใจทั้งวัน' },
+    title: 'You Asked for a Photo',
     note: { en: 'I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.', th: 'ตอนนั้นแค่อยากเจอเฉย ๆ ไม่คิดว่าจะชวนถ่ายโฟโต้บูธ พอได้รูปติดมือกลับมาคือดีใจมากจริง ๆ' }
   },
   {
     type: 'single', src: 'images/moment7.jpg', alt: 'A Gift From You', icon: 'gift',
-    date: { en: 'KEEPSAKE · FROM YOU', th: 'ของที่ระลึก · จากแพนด้า' },
-    title: { en: 'A Gift From You', th: 'ของที่แพนด้าให้' },
-    short: { en: 'Something you gave me that I genuinely love keeping close.', th: 'ของที่แพนด้าให้มา ชอบมากและอยากเก็บไว้ใกล้ ๆ' },
+    title: 'A Gift From You',
     note: { en: 'Out of all the little things, this gift you gave me is still something I truly treasure. Thank you for thinking of me.', th: 'ในบรรดาเรื่องเล็ก ๆ ทั้งหมด ของที่แพนด้าให้มายังเป็นสิ่งที่ชอบมากเสมอ ขอบคุณที่นึกถึงกันนะ' }
   }
 ];
 
 const SNAPSHOTS = [
-  { src: 'images/images1.jpg', alt: 'Snapshot 01', cap: { en: 'Little moment #1', th: 'โมเมนต์เล็ก #1' }, title: { en: 'Snapshot 01', th: 'ภาพแขวน 01' }, note: { en: 'A small moment worth pinning up and smiling back at.', th: 'โมเมนต์เล็ก ๆ ที่หนีบไว้ดูแล้วก็ยิ้มตาม' } },
-  { src: 'images/images2.jpg', alt: 'Snapshot 02', cap: { en: 'Little moment #2', th: 'โมเมนต์เล็ก #2' }, title: { en: 'Snapshot 02', th: 'ภาพแขวน 02' }, note: { en: 'Another quiet piece of our everyday memories.', th: 'อีกชิ้นส่วนเงียบ ๆ ของความทรงจำในแต่ละวัน' } },
-  { src: 'images/images3.jpg', alt: 'Twin Mood', cap: { en: 'Twin Mood', th: 'หน้าเหมือนกันเป๊ะ' }, title: { en: 'Twin Mood', th: 'หน้าเหมือนกันเป๊ะ' }, note: { en: 'Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.', th: 'คู่กับน้องแมวทำหน้าย่นเหมือนกันเป๊ะ ยังเป็นรูปที่ขำและเอ็นดูไม่เปลี่ยน' } },
-  { src: 'images/images4.jpg', alt: 'Snapshot 04', cap: { en: 'Little moment #4', th: 'โมเมนต์เล็ก #4' }, title: { en: 'Snapshot 04', th: 'ภาพแขวน 04' }, note: { en: 'Just a frame that made me smile when I saw it again.', th: 'เฟรมที่กลับมาเปิดดูทีไรก็ยังยิ้มได้' } },
-  { src: 'images/images5.jpg', alt: 'Snapshot 05', cap: { en: 'Little moment #5', th: 'โมเมนต์เล็ก #5' }, title: { en: 'Snapshot 05', th: 'ภาพแขวน 05' }, note: { en: 'One more memory clipped onto the string.', th: 'อีกหนึ่งความทรงจำที่หนีบไว้บนเชือกเส้นนี้' } },
-  { src: 'images/images6.jpg', alt: 'Snapshot 06', cap: { en: 'Little moment #6', th: 'โมเมนต์เล็ก #6' }, title: { en: 'Snapshot 06', th: 'ภาพแขวน 06' }, note: { en: 'Ending this little line with another gentle smile.', th: 'ปิดท้ายแถวนี้ด้วยรอยยิ้มสบาย ๆ อีกหนึ่งรูป' } }
+  { src: 'images/images1.jpg', alt: 'Snapshot 01', title: 'Snapshot 01', note: { en: 'A small moment worth pinning up and smiling back at.', th: 'โมเมนต์เล็ก ๆ ที่หนีบไว้ดูแล้วก็ยิ้มตาม' } },
+  { src: 'images/images2.jpg', alt: 'Snapshot 02', title: 'Snapshot 02', note: { en: 'Another quiet piece of our everyday memories.', th: 'อีกชิ้นส่วนเงียบ ๆ ของความทรงจำในแต่ละวัน' } },
+  { src: 'images/images3.jpg', alt: 'Twin Mood', title: 'Twin Mood', note: { en: 'Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.', th: 'คู่กับน้องแมวทำหน้าย่นเหมือนกันเป๊ะ ยังเป็นรูปที่ขำและเอ็นดูไม่เปลี่ยน' } },
+  { src: 'images/images4.jpg', alt: 'Snapshot 04', title: 'Snapshot 04', note: { en: 'Just a frame that made me smile when I saw it again.', th: 'เฟรมที่กลับมาเปิดดูทีไรก็ยังยิ้มได้' } },
+  { src: 'images/images5.jpg', alt: 'Snapshot 05', title: 'Snapshot 05', note: { en: 'One more memory clipped onto the string.', th: 'อีกหนึ่งความทรงจำที่หนีบไว้บนเชือกเส้นนี้' } },
+  { src: 'images/images6.jpg', alt: 'Snapshot 06', title: 'Snapshot 06', note: { en: 'Ending this little line with another gentle smile.', th: 'ปิดท้ายแถวนี้ด้วยรอยยิ้มสบาย ๆ อีกหนึ่งรูป' } }
 ];
 
 const WISHES = [
-  { star: '✦', title: { en: 'Be Healthy', th: 'สุขภาพดี' }, short: { en: 'Take care of yourself.', th: 'ดูแลตัวเองนะ' }, note: { en: 'May you eat well, sleep deeply, and feel strong in body and mind.', th: 'ขอให้กินอิ่ม นอนหลับลึก และแข็งแรงทั้งกายและใจ' } },
-  { star: '✧', title: { en: 'Be Happy', th: 'มีความสุข' }, short: { en: 'Warmth in little things.', th: 'อุ่นใจในเรื่องเล็ก ๆ' }, note: { en: 'May everyday life bring you small, unhurried reasons to smile.', th: 'ขอให้แต่ละวันมีเหตุผลเล็ก ๆ ให้ยิ้มได้แบบไม่ต้องรีบ' } },
-  { star: '✦', title: { en: 'Good People', th: 'เจอคนดี ๆ' }, short: { en: 'Kindness around you.', th: 'รายล้อมด้วยความใจดี' }, note: { en: 'May you be surrounded by thoughtful people who listen and understand.', th: 'ขอให้รายล้อมไปด้วยคนที่ใส่ใจ รับฟัง และเข้าใจแพนด้า' } },
-  { star: '✧', title: { en: 'Take a Break', th: 'ได้พักบ้าง' }, short: { en: 'Rest when you need it.', th: 'เหนื่อยก็พักได้นะ' }, note: { en: 'On tired days, it is okay to step back. You never have to carry everything alone.', th: 'วันที่เหนื่อย ถอยออกมาพักได้เสมอ ไม่ต้องแบกทุกอย่างไว้คนเดียว' } },
-  { star: '✦', title: { en: 'Beautiful Year', th: 'ปีที่ดีงาม' }, short: { en: 'A gentle year ahead.', th: 'ปีที่อ่อนโยนกับใจ' }, note: { en: 'May the new year bring steady comfort, growth, and good surprises.', th: 'ขอให้ปีใหม่มีทั้งความสบายใจ การเติบโต และเรื่องดี ๆ ที่คาดไม่ถึง' } }
+  { star: '✦', title: 'Be Healthy', short: { en: 'Take care of yourself.', th: 'ดูแลตัวเองนะ' }, note: { en: 'May you eat well, sleep deeply, and feel strong in body and mind.', th: 'ขอให้กินอิ่ม นอนหลับลึก และแข็งแรงทั้งกายและใจ' } },
+  { star: '✧', title: 'Be Happy', short: { en: 'Warmth in little things.', th: 'อุ่นใจในเรื่องเล็ก ๆ' }, note: { en: 'May everyday life bring you small, unhurried reasons to smile.', th: 'ขอให้แต่ละวันมีเหตุผลเล็ก ๆ ให้ยิ้มได้แบบไม่ต้องรีบ' } },
+  { star: '✦', title: 'Good People', short: { en: 'Kindness around you.', th: 'รายล้อมด้วยความใจดี' }, note: { en: 'May you be surrounded by thoughtful people who listen and understand.', th: 'ขอให้รายล้อมไปด้วยคนที่ใส่ใจ รับฟัง และเข้าใจแพนด้า' } },
+  { star: '✧', title: 'Take a Break', short: { en: 'Rest when you need it.', th: 'เหนื่อยก็พักได้นะ' }, note: { en: 'On tired days, it is okay to step back. You never have to carry everything alone.', th: 'วันที่เหนื่อย ถอยออกมาพักได้เสมอ ไม่ต้องแบกทุกอย่างไว้คนเดียว' } },
+  { star: '✦', title: 'Beautiful Year', short: { en: 'A gentle year ahead.', th: 'ปีที่อ่อนโยนกับใจ' }, note: { en: 'May the new year bring steady comfort, growth, and good surprises.', th: 'ขอให้ปีใหม่มีทั้งความสบายใจ การเติบโต และเรื่องดี ๆ ที่คาดไม่ถึง' } }
 ];
 
 let lang = 'en';
@@ -420,35 +514,32 @@ function renderDynamicSections() {
           <div class="photo-slot"><div>${m.srcs[1].replace('images/','')}</div><img src="${m.srcs[1]}" alt="${m.alts[1]}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
         </div>`
       : `<div class="photo"><div>${iconSvg(m.icon)}${m.src}</div><img src="${m.src}" alt="${m.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`;
-    const t = m.title[lang].replace(/'/g, "\\'");
+    const t = m.title.replace(/'/g, "\\'");
     const n = m.note[lang].replace(/'/g, "\\'");
     return `<article class="memory">
       <div class="polaroid" onclick="openMemory('${t}','${n}')">
         ${media}
-        <div class="date">${m.date[lang]}</div>
-        <h3>${m.title[lang]}</h3>
-        <p>${m.short[lang]}</p>
+        <h3>${m.title}</h3>
       </div>
     </article>`;
   }).join('');
 
   const sr = document.getElementById('stringRow');
   sr.innerHTML = SNAPSHOTS.map((s) => {
-    const t = s.title[lang].replace(/'/g, "\\'");
+    const t = s.title.replace(/'/g, "\\'");
     const n = s.note[lang].replace(/'/g, "\\'");
     return `<div class="hanging-polaroid" onclick="openMemory('${t}','${n}')">
       <div class="hanging-photo"><div>${s.src.replace('images/','')}</div><img src="${s.src}" alt="${s.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-      <div class="hanging-caption">${s.cap[lang]}</div>
     </div>`;
   }).join('');
 
   const wg = document.getElementById('wishGrid');
   wg.innerHTML = WISHES.map((w) => {
-    const t = w.title[lang].replace(/'/g, "\\'");
+    const t = w.title.replace(/'/g, "\\'");
     const n = w.note[lang].replace(/'/g, "\\'");
     return `<div class="wish" onclick="openMemory('${t}','${n}')">
       <div class="star">${w.star}</div>
-      <h3>${w.title[lang]}</h3>
+      <h3>${w.title}</h3>
       <p>${w.short[lang]}</p>
     </div>`;
   }).join('');
@@ -518,7 +609,7 @@ function draw(now) {
   const dt = Math.min((now - lastTime) / 1000 || 0.016, 0.05);
   lastTime = now;
   ctx.clearRect(0, 0, innerWidth, innerHeight);
-  ctx.fillStyle = 'rgba(255,255,255,0.78)';
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
   const factor = now < scrollPauseUntil ? 0.35 : 1;
   ctx.beginPath();
   for (let i = 0; i < flakes.length; i++) {
