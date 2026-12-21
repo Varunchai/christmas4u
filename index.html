@@ -5,30 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little Christmas for Panda</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 :root{--pine:#173b32;--pine2:#244b40;--cream:#f7f0e4;--paper:#fffaf1;--wine:#8f3543;--gold:#d7b978;--ink:#27372f;--muted:#7b8177}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
-nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:15px 5vw;background:rgba(23,59,50,.88);backdrop-filter:blur(12px);color:#fff8eb}
-.brand{font-family:'Playfair Display',serif;letter-spacing:.04em;font-size:18px}.navlinks{display:flex;gap:22px}.navlinks a{color:#f8efdc;text-decoration:none;font-size:12px;opacity:.85}.navlinks a:hover{color:var(--gold)}
-.music{border:1px solid #cdbb8d;background:transparent;color:#fff4df;border-radius:30px;padding:8px 13px;font:inherit;font-size:11px;cursor:pointer}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans','Noto Sans Thai',sans-serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20;transform:translateZ(0);backface-visibility:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 5vw;background:rgba(23,59,50,.9);backdrop-filter:blur(12px);color:#fff8eb}
+.brand{font-family:'Playfair Display',serif;letter-spacing:.04em;font-size:18px;white-space:nowrap}
+.navlinks{display:flex;gap:20px}.navlinks a{color:#f8efdc;text-decoration:none;font-size:12px;opacity:.85;white-space:nowrap}.navlinks a:hover{color:var(--gold)}
+.nav-controls{display:flex;align-items:center;gap:8px}
+.pill-btn{border:1px solid #cdbb8d;background:transparent;color:#fff4df;border-radius:30px;padding:8px 13px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
+.pill-btn:hover{border-color:var(--gold);color:var(--gold)}
 section{padding:100px 7vw;position:relative}.hero{min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#356252 0,#173b32 50%,#102b25 100%);color:#fff8eb;display:grid;place-items:center;text-align:center;overflow:hidden;padding-top:120px}
 .hero:before,.hero:after{content:"✦";position:absolute;color:#d8c28d;opacity:.6;font-size:20px;animation:twinkle 3s infinite alternate}.hero:before{top:22%;left:17%}.hero:after{right:19%;bottom:24%;font-size:28px}
-.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}h1,h2,.serif{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(48px,8vw,94px);line-height:1.02;margin:18px 0 8px}h1 em{color:#e4c98d;font-weight:500}.hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 28px;max-width:500px}
-.btn{border:0;border-radius:30px;background:var(--gold);color:#243b31;padding:13px 23px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0002}.btn:hover{transform:translateY(-3px);background:#ecd9a9}.outline{background:transparent;border:1px solid #d9c38f;color:#f8efd9;box-shadow:none}
-.hero-tree{font-size:clamp(70px,12vw,130px);filter:drop-shadow(0 12px 20px #0005);margin:5px 0;animation:float 5s ease-in-out infinite}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h1,h2,.serif{font-family:'Playfair Display','Noto Sans Thai',serif;font-weight:500}h1{font-size:clamp(46px,8vw,92px);line-height:1.05;margin:18px 0 8px}h1 em{color:#e4c98d;font-weight:500;font-style:italic}.hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 28px;max-width:520px}
+.btn{border:0;border-radius:30px;background:var(--gold);color:#243b31;padding:13px 23px;font:500 12px 'DM Sans','Noto Sans Thai',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0002}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
+.hero-art{width:clamp(92px,13vw,138px);height:clamp(92px,13vw,138px);margin:8px auto;color:var(--gold);filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
 .scrollhint{position:absolute;bottom:25px;font-size:10px;letter-spacing:.2em;color:#d6d2c3;opacity:.7}
-.section-head{text-align:center;max-width:650px;margin:0 auto 48px}.section-head .eyebrow{color:var(--wine)}h2{font-size:clamp(36px,5vw,56px);margin:10px 0;color:var(--pine)}.section-head p{color:var(--muted);font-size:13px;line-height:1.9}
-.winter{background:#e8e9df;text-align:center;overflow:hidden}.snowglobe{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;margin:30px auto 25px;border:9px solid #fffaf0;background:radial-gradient(circle at 35% 25%,#d5e2d7,#76968a 70%,#496b5f);box-shadow:0 20px 45px #334c3d30;display:grid;place-items:center;position:relative;overflow:hidden}.snowglobe:after{content:"";position:absolute;bottom:0;width:100%;height:32%;background:#f7f2e8;border-radius:50% 50% 0 0}.globe-scene{z-index:1;font-size:90px;filter:drop-shadow(0 8px 8px #2344)}.winter p{max-width:550px;margin:0 auto;color:#69756d;font-size:13px;line-height:2}
+.section-head{text-align:center;max-width:650px;margin:0 auto 48px}.section-head .eyebrow{color:var(--wine)}h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:var(--pine)}.section-head p{color:var(--muted);font-size:13px;line-height:1.9}
+.winter{background:#e8e9df;text-align:center;overflow:hidden}.snowglobe{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;margin:30px auto 25px;border:9px solid #fffaf0;background:radial-gradient(circle at 35% 25%,#d5e2d7,#76968a 70%,#496b5f);box-shadow:0 20px 45px #334c3d30;display:grid;place-items:center;position:relative;overflow:hidden}.snowglobe:after{content:"";position:absolute;bottom:0;width:100%;height:32%;background:#f7f2e8;border-radius:50% 50% 0 0}.globe-scene{z-index:1;width:148px;height:126px;color:var(--paper);filter:drop-shadow(0 8px 10px rgba(16,43,37,.35))}.winter p{max-width:550px;margin:0 auto;color:#69756d;font-size:13px;line-height:2}
 .memories{background:var(--paper)}.timeline{max-width:900px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#d9c99f}.memory{width:50%;padding:0 42px 55px 0;position:relative}.memory:nth-child(even){margin-left:50%;padding:0 0 55px 42px}.memory:after{content:"✦";position:absolute;right:-7px;top:18px;color:var(--wine);font-size:14px}.memory:nth-child(even):after{right:auto;left:-7px}
 .polaroid{background:white;padding:12px 12px 18px;box-shadow:0 12px 30px #3a38251a;transform:rotate(-1.5deg);transition:.3s;cursor:pointer}.memory:nth-child(even) .polaroid{transform:rotate(1.5deg)}.polaroid:hover,.memory:nth-child(even) .polaroid:hover{transform:rotate(0) translateY(-5px)}
-.photo{height:230px;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}.photo span{font-size:34px;display:block;margin-bottom:8px}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo{height:230px;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:12px;text-align:center;padding:16px;position:relative;overflow:hidden}.photo .fallback-icon{width:28px;height:28px;color:var(--pine);opacity:.75;margin:0 auto 6px;display:block}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:230px;padding:0;background:transparent}
 .photo-slot{position:relative;height:100%;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:11px;text-align:center;padding:10px;overflow:hidden}
 .photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.date{font:11px 'DM Sans';letter-spacing:.12em;color:var(--wine);margin:15px 3px 4px}.memory h3{font:italic 23px 'Playfair Display',serif;color:var(--pine);margin:4px 3px}.memory p{font-size:12px;line-height:1.8;color:#72796f;margin:5px 3px}.hint{text-align:center;color:#929286;font-size:11px;margin-top:8px}
+.date{font:11px 'DM Sans','Noto Sans Thai',sans-serif;letter-spacing:.12em;color:var(--wine);margin:15px 3px 4px}.memory h3{font:italic 23px 'Playfair Display','Noto Sans Thai',serif;color:var(--pine);margin:4px 3px}.memory p{font-size:12px;line-height:1.8;color:#72796f;margin:5px 3px}.hint{text-align:center;color:#929286;font-size:11px;margin-top:8px}
 
-/* Polaroid String Gallery (6 photos) */
 .string-gallery{background:linear-gradient(180deg,#fffaf1 0%,#f2e9d8 100%);padding:86px 5vw 96px;overflow:hidden}
 .string-stage{position:relative;max-width:1100px;margin:10px auto 0;padding:34px 10px 10px}
 .string-line{position:absolute;left:0;right:0;top:24px;height:28px;border-top:2px solid #9d8259;border-radius:50%/100% 100% 0 0;opacity:.85;pointer-events:none}
@@ -45,27 +47,25 @@ section{padding:100px 7vw;position:relative}.hero{min-height:100vh;background:ra
 .hanging-polaroid:hover,.hanging-polaroid:nth-child(n):hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 20px 36px rgba(42,35,20,.2);z-index:5}
 .hanging-photo{aspect-ratio:4/5;background:linear-gradient(135deg,#d9dfd2,#aab9a8);display:grid;place-items:center;color:#526158;font-size:10px;text-align:center;padding:8px;position:relative;overflow:hidden}
 .hanging-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.hanging-caption{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--pine);text-align:center;margin-top:10px;line-height:1.3}
+.hanging-caption{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:12px;color:var(--pine);text-align:center;margin-top:10px;line-height:1.3}
 
-.letter{background:#e9e2d4}.letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 20px 50px #3d38201c;position:relative}.letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}.letter-card h2{text-align:center;font-style:italic;font-size:42px}.letter-card p{font-size:14px;line-height:2.15;color:#5e665d;position:relative}.sign{font:italic 24px 'Playfair Display';color:var(--wine);text-align:right;margin-top:30px}
+.letter{background:#e9e2d4}.letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 20px 50px #3d38201c;position:relative}.letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}.letter-card h2{text-align:center;font-style:italic;font-size:40px}.letter-card p{font-size:14px;line-height:2.15;color:#5e665d;position:relative}.sign{font:italic 24px 'Playfair Display','Noto Sans Thai',serif;color:var(--wine);text-align:right;margin-top:30px}
 .wishes{background:var(--pine);color:#fff7e9}.wishes .section-head h2{color:#fff7e9}.wishes .section-head p{color:#d1d8cb}.wish-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1000px;margin:auto}.wish{min-height:175px;border:1px solid #9eae9670;border-radius:100px 100px 18px 18px;padding:24px 12px;text-align:center;background:#ffffff08;cursor:pointer;transition:.25s}.wish:hover{background:#ffffff16;transform:translateY(-6px)}.wish .star{font-size:30px;color:var(--gold)}.wish h3{font-size:13px;font-weight:500;margin:12px 0 6px}.wish p{font-size:10px;color:#d3d9cc;line-height:1.7}
-.gift{background:radial-gradient(ellipse at center,#315a4c,#173b32 70%);color:#fff8e9;text-align:center}.gift .section-head h2{color:#fff8e9}.gift .section-head p{color:#d8dfd3}.giftbox{font-size:105px;display:inline-block;cursor:pointer;filter:drop-shadow(0 15px 20px #0005);transition:.3s;animation:float 3s ease-in-out infinite;background:none;border:0}.giftbox:hover{transform:scale(1.12) rotate(-5deg)}
+.gift{background:radial-gradient(ellipse at center,#315a4c,#173b32 70%);color:#fff8e9;text-align:center}.gift .section-head h2{color:#fff8e9}.gift .section-head p{color:#d8dfd3}.giftbox{width:118px;height:118px;display:inline-grid;place-items:center;cursor:pointer;filter:drop-shadow(0 15px 20px #0005);transition:.3s;animation:float 3s ease-in-out infinite;background:none;border:0;color:var(--gold)}.giftbox:hover{transform:scale(1.1) rotate(-4deg)}
 .secret{max-width:640px;margin:28px auto 0;display:none}.secret.show{display:block;animation:reveal .8s both}
 .gift-card{position:relative;background:linear-gradient(160deg,#fffaf0 0%,#f5ebd6 100%);color:var(--ink);border-radius:18px;padding:clamp(28px,5vw,44px);border:1px solid rgba(215,185,120,.75);box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
 .gift-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(215,185,120,.55);border-radius:12px;pointer-events:none}
 .gift-card-ornament{color:var(--wine);letter-spacing:.26em;font-size:11px;text-transform:uppercase;position:relative}
-.gift-card-title{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 6px;position:relative}
+.gift-card-title{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 6px;position:relative}
 .gift-card-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c6d33;margin-bottom:20px;position:relative}
 .gift-card-divider{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;position:relative}
-.gift-card-copy{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.65;color:#2c4038;max-width:490px;margin:0 auto 14px;position:relative}
+.gift-card-copy{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.65;color:#2c4038;max-width:490px;margin:0 auto 14px;position:relative}
 .gift-card-note{font-size:13px;line-height:1.85;color:#626b62;max-width:470px;margin:0 auto 22px;position:relative}
 .gift-card-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(143,53,67,.18);font-size:12px;color:#5c665d;position:relative;flex-wrap:wrap}
-.gift-card-sig{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--wine)}
-.gift-actions{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.download-status{min-height:18px;font-size:12px;color:#e8d6a9}
-.no-pressure{font-size:12px;color:#cfd8cc;margin-top:4px}
-footer{background:#102b25;color:#d8d7c9;text-align:center;padding:35px 15px;font-size:11px;line-height:2}footer strong{font:italic 20px 'Playfair Display';color:#e4c98d}
-.modal{position:fixed;inset:0;background:#101b18c9;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;background:var(--paper);padding:35px;border-radius:12px;text-align:center;position:relative}.modalbox h3{font:italic 30px 'Playfair Display';color:var(--pine)}.modalbox p{font-size:13px;line-height:2;color:#6b746a}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px;cursor:pointer}
+.gift-card-sig{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:20px;color:var(--wine)}
+.no-pressure{font-size:12px;color:#cfd8cc;margin-top:18px}
+footer{background:#102b25;color:#d8d7c9;text-align:center;padding:35px 15px;font-size:11px;line-height:2}footer strong{font:italic 20px 'Playfair Display','Noto Sans Thai',serif;color:#e4c98d}
+.modal{position:fixed;inset:0;background:#101b18c9;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;background:var(--paper);padding:35px;border-radius:12px;text-align:center;position:relative}.modalbox h3{font:italic 30px 'Playfair Display','Noto Sans Thai',serif;color:var(--pine)}.modalbox p{font-size:13px;line-height:2;color:#6b746a}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px;cursor:pointer}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes twinkle{to{opacity:.15;transform:scale(.7)}}@keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(max-width:1024px){
   .string-row{grid-template-columns:repeat(3,1fr);gap:24px 18px}
@@ -74,474 +74,492 @@ footer{background:#102b25;color:#d8d7c9;text-align:center;padding:35px 15px;font
 }
 @media(max-width:700px){.navlinks{display:none}section{padding:85px 6vw}.timeline:before{left:8px}.memory,.memory:nth-child(even){width:100%;margin-left:0;padding:0 0 35px 30px}.memory:after,.memory:nth-child(even):after{left:1px;right:auto}.photo,.photo-pair{height:210px}.wish-grid{grid-template-columns:repeat(2,1fr)}.wish:last-child{grid-column:1/-1}.letter-card{padding:30px 25px}}
 
-/* Mobile + tablet experience */
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;}
 body{min-width:320px;touch-action:pan-y;}
 button,.polaroid,.wish,.giftbox,.hanging-polaroid{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 button{min-height:44px;}
 nav{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right));min-height:64px;}
 section{scroll-margin-top:68px;}
-@media (min-width:701px) and (max-width:1100px){
-  section{padding-left:6vw;padding-right:6vw}
-  .navlinks{gap:14px}.navlinks a{font-size:11px}
-  .timeline{max-width:760px}
-  .photo,.photo-pair{height:clamp(190px,24vw,270px)}
-  .wish-grid{grid-template-columns:repeat(3,1fr);max-width:760px}
-  .wish:last-child{grid-column:auto}
-  .letter-card{max-width:760px}
-}
 @media(max-width:700px){
-  nav{min-height:58px;padding:9px 14px;gap:8px}
-  .brand{font-size:15px;white-space:nowrap}
-  .music{font-size:11px;padding:8px 12px;min-height:40px;white-space:nowrap}
+  nav{min-height:58px;padding:9px 14px;gap:6px}
+  .brand{font-size:15px}
+  .pill-btn{font-size:11px;padding:8px 10px;min-height:38px}
   section{padding:82px 18px 72px}
   .hero{min-height:100svh;min-height:100dvh;padding:100px 20px 76px}
-  .hero:before{top:15%;left:9%}.hero:after{right:9%;bottom:19%}
-  .eyebrow{font-size:9px;letter-spacing:.17em}
-  h1{font-size:clamp(43px,12vw,65px);line-height:1.08;margin:15px 0 8px}
-  .hero-tree{font-size:88px;margin:10px 0}
-  .hero p{font-size:13px;line-height:1.9;margin:12px auto 22px}
-  .btn{font-size:13px;padding:14px 22px;min-height:48px}
-  .scrollhint{bottom:18px;font-size:9px}
-  .section-head{margin-bottom:30px}
-  h2{font-size:clamp(32px,9vw,43px)}
-  .section-head p{font-size:12px;line-height:1.85}
-  .snowglobe{width:min(250px,72vw);border-width:7px;margin:24px auto}
-  .globe-scene{font-size:76px}
-  .winter p{font-size:12px;padding:0 8px}
-  /* Swipeable memory cards: native touch scrolling with snap points */
-  .timeline{display:flex;gap:14px;overflow-x:auto;overflow-y:visible;margin:0 -18px;padding:8px 18px 22px;scroll-snap-type:x mandatory;scroll-padding-left:18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+  .hero-art{width:88px;height:88px}
+  .timeline{display:flex;gap:14px;overflow-x:auto;overflow-y:visible;margin:0 -18px;padding:8px 18px 22px;scroll-snap-type:x mandatory;scroll-padding-left:18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .timeline:before{display:none}
-  .memory,.memory:nth-child(even){flex:0 0 min(86vw,360px);width:auto;margin:0;padding:0;scroll-snap-align:center;}
+  .memory,.memory:nth-child(even){flex:0 0 min(86vw,360px);width:auto;margin:0;padding:0;scroll-snap-align:center}
   .memory:after,.memory:nth-child(even):after{display:none}
-  .polaroid,.memory:nth-child(even) .polaroid{height:100%;transform:none;padding:10px 10px 16px;border-radius:3px;box-shadow:0 9px 24px #3a38251a}
-  .photo,.photo-pair{height:clamp(220px,64vw,270px);border-radius:2px}
-  .date{font-size:10px;margin:13px 3px 4px}
-  .memory h3{font-size:22px}
-  .memory p{font-size:12px}
-  .hint{font-size:10px;padding:0 10px}
+  .polaroid,.memory:nth-child(even) .polaroid{height:100%;transform:none;padding:10px 10px 16px;border-radius:3px}
   .string-gallery{padding:64px 18px 72px}
-  .string-stage{padding:24px 0 0}
   .string-row{grid-template-columns:repeat(2,1fr);gap:24px 12px}
-  .hanging-polaroid{padding:6px 6px 14px}
-  .hanging-polaroid:before{top:-14px;width:10px;height:18px}
-  .hanging-caption{font-size:11px;margin-top:8px}
-  .letter-card{padding:34px 25px;border-radius:3px}
-  .letter-card:before{inset:9px}
-  .letter-card h2{font-size:34px}
-  .letter-card p{font-size:13px;line-height:2.05}
-  .sign{font-size:22px}
   .wish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .wish{min-height:150px;border-radius:75px 75px 16px 16px;padding:20px 10px 16px}
   .wish:last-child{grid-column:1/-1;max-width:calc(50% - 5px);justify-self:center;width:100%}
-  .wish .star{font-size:27px}.wish h3{font-size:12px}.wish p{font-size:10px}
-  .giftbox{font-size:92px;min-height:110px;display:inline-grid;place-items:center;padding:5px 20px}
-  .secret{margin:18px 0 0}
-  .gift-card{padding:28px 20px}
   .gift-card-meta{flex-direction:column;text-align:center}
-  footer{padding:30px 18px calc(30px + env(safe-area-inset-bottom));font-size:10px}
-  .modal{padding:16px}
-  .modalbox{padding:32px 23px 24px;border-radius:14px;max-height:80dvh;overflow:auto}
-  .modalbox h3{font-size:27px}
-  .modalbox p{font-size:13px}
-  .close{font-size:28px;right:12px;top:8px;padding:4px 10px}
 }
 @media(hover:none){.btn:hover,.polaroid:hover,.memory:nth-child(even) .polaroid:hover,.wish:hover,.giftbox:hover,.hanging-polaroid:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<canvas id="snow"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
 <nav>
-  <div class="brand">✦ A Little Christmas</div>
+  <div class="brand" data-i18n="brand">✦ A Little Christmas</div>
   <div class="navlinks">
-    <a href="#winter">Winter</a>
-    <a href="#memories">Our Moments</a>
-    <a href="#snapshots">Snapshots</a>
-    <a href="#letter">A Letter</a>
-    <a href="#wishes">Wishes</a>
-    <a href="#surprise">Surprise</a>
+    <a href="#winter" data-i18n="nav_winter">Winter</a>
+    <a href="#memories" data-i18n="nav_memories">Our Moments</a>
+    <a href="#snapshots" data-i18n="nav_snapshots">Snapshots</a>
+    <a href="#letter" data-i18n="nav_letter">A Letter</a>
+    <a href="#wishes" data-i18n="nav_wishes">Wishes</a>
+    <a href="#surprise" data-i18n="nav_surprise">Surprise</a>
   </div>
-  <button class="music" id="musicBtn">♫ Music: Off</button>
+  <div class="nav-controls">
+    <button class="pill-btn" id="langBtn" type="button">TH</button>
+    <button class="pill-btn" id="musicBtn" type="button">♫ Music: Off</button>
+  </div>
 </nav>
 
 <section class="hero" id="home">
   <div>
-    <div class="eyebrow">December · A little gift made with care</div>
-    <h1>A Little Christmas<br><em>for Panda</em></h1>
-    <div class="hero-tree">🎄</div>
-    <p>Some moments are small, some are unforgettable.<br>Here is a little place made just for you.</p>
-    <button class="btn" onclick="document.querySelector('#winter').scrollIntoView()">Open your little world ✨</button>
+    <div class="eyebrow" data-i18n="hero_eyebrow">December · A little gift made with care</div>
+    <h1 data-i18n-html="hero_title">A Little Christmas<br><em>for Panda</em></h1>
+    <svg class="hero-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M60 12L36 46h12L28 74h16L22 98h76L76 74h16L72 46h12L60 12z" fill="rgba(215,185,120,0.16)"/>
+      <path d="M60 98v14M46 112h28" stroke-linecap="round"/>
+      <circle cx="60" cy="48" r="3" fill="#fff8eb" stroke="none"/>
+      <circle cx="48" cy="72" r="3" fill="#e4c98d" stroke="none"/>
+      <circle cx="72" cy="84" r="3" fill="#fff8eb" stroke="none"/>
+    </svg>
+    <p data-i18n-html="hero_sub">Some moments are small, some are unforgettable.<br>Here is a little place made just for you.</p>
+    <button class="btn" type="button" onclick="document.querySelector('#winter').scrollIntoView()" data-i18n="hero_cta">Open your little world ✦</button>
   </div>
-  <div class="scrollhint">SCROLL TO EXPLORE · ↓</div>
+  <div class="scrollhint" data-i18n="scroll_hint">SCROLL TO EXPLORE · ↓</div>
 </section>
 
 <section class="winter" id="winter">
   <div class="section-head">
-    <div class="eyebrow">A quiet winter night</div>
-    <h2>A Little Winter World</h2>
-    <p>On cold evenings, I hope there is always a soft light keeping your world warm.</p>
+    <div class="eyebrow" data-i18n="winter_eyebrow">A quiet winter night</div>
+    <h2 data-i18n="winter_title">A Little Winter World</h2>
+    <p data-i18n="winter_desc">On cold evenings, I hope there is always a soft light keeping your world warm.</p>
   </div>
-  <div class="snowglobe"><div class="globe-scene">🏡🎄</div></div>
-  <p>Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.</p>
+  <div class="snowglobe">
+    <svg class="globe-scene" viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M36 98V66l28-20 28 20v32H36z" fill="#fffaf1"/>
+      <path d="M31 69l33-24 33 24" stroke="#d7b978" stroke-width="3" stroke-linecap="round"/>
+      <rect x="57" y="76" width="14" height="22" fill="#e8e9df"/>
+      <path d="M114 98l-14-34 14-12 14 12-14 34z" fill="rgba(215,185,120,0.45)" stroke="#d7b978"/>
+      <line x1="20" y1="98" x2="140" y2="98" stroke="#d7b978" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <p data-i18n-html="winter_note">Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.</p>
 </section>
 
 <section class="memories" id="memories">
   <div class="section-head">
-    <div class="eyebrow">The little things we keep</div>
-    <h2>Our Little Moments</h2>
-    <p>Every story has a beginning, and some memories carry more warmth than we realize.<br>Tap any card to read the note behind it.</p>
+    <div class="eyebrow" data-i18n="mem_eyebrow">The little things we keep</div>
+    <h2 data-i18n="mem_title">Our Little Moments</h2>
+    <p data-i18n-html="mem_desc">Every story has a beginning, and some memories carry more warmth than we realize.<br>Tap any card to read the note behind it.</p>
   </div>
-  <div class="timeline">
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('Just Dinner, Just Us','The very first time we went out to eat, just the two of us. Not a date, nothing too serious—just a simple meal that felt surprisingly comfortable and easy.')">
-        <div class="photo"><div><span>🥢</span>images/moment1.jpg</div><img src="images/moment1.jpg" alt="Just Dinner, Just Us" onerror="this.style.display='none'"></div>
-        <div class="date">FIRST MEAL · NOT A DATE</div>
-        <h3>Just Dinner, Just Us</h3>
-        <p>Our first meal out together—nothing fancy, just an easy evening.</p>
-      </div>
-    </article>
-
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('Clinic Visit, Then Sushi','Your back was hurting, so we went to see the doctor first—and afterward, a quiet Sushiro stop felt like the best small comfort.')">
-        <div class="photo-pair">
-          <div class="photo-slot"><div>moment2a.jpg</div><img src="images/moment2a.jpg" alt="Clinic Visit" onerror="this.style.display='none'"></div>
-          <div class="photo-slot"><div>moment2b.jpg</div><img src="images/moment2b.jpg" alt="Sushiro" onerror="this.style.display='none'"></div>
-        </div>
-        <div class="date">TAKING CARE · SUSHIRO</div>
-        <h3>Clinic Visit, Then Sushi</h3>
-        <p>From checking your back to sharing plates at Sushiro.</p>
-      </div>
-    </article>
-
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('The Phone Thief','Someone quietly borrowed my phone and left behind these two frames. Still one of my favorite surprises in my gallery.')">
-        <div class="photo-pair">
-          <div class="photo-slot"><div>moment3a.jpg</div><img src="images/moment3a.jpg" alt="The Phone Thief 1" onerror="this.style.display='none'"></div>
-          <div class="photo-slot"><div>moment3b.jpg</div><img src="images/moment3b.jpg" alt="The Phone Thief 2" onerror="this.style.display='none'"></div>
-        </div>
-        <div class="date">CAUGHT IN THE ACT · PLAYFUL</div>
-        <h3>The Phone Thief</h3>
-        <p>A sneaky camera takeover that left behind the cutest surprise.</p>
-      </div>
-    </article>
-
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('Our First Repeat Spot','The very first restaurant we came back to a second time. Good ramen, cold soba, and seeing you genuinely enjoy it made the return trip even better.')">
-        <div class="photo-pair">
-          <div class="photo-slot"><div>moment4a.jpg</div><img src="images/moment4a.jpg" alt="First Visit" onerror="this.style.display='none'"></div>
-          <div class="photo-slot"><div>moment4b.jpg</div><img src="images/moment4b.jpg" alt="Second Visit" onerror="this.style.display='none'"></div>
-        </div>
-        <div class="date">FIRST REPEAT · TWO VISITS</div>
-        <h3>First Repeat Spot</h3>
-        <p>The first place we liked enough to come back for round two.</p>
-      </div>
-    </article>
-
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('Framed in Daylight','Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.')">
-        <div class="photo"><div><span>☀️</span>images/moment5.jpg</div><img src="images/moment5.jpg" alt="Framed in Daylight" onerror="this.style.display='none'"></div>
-        <div class="date">WINDOW LIGHT · QUIET PAUSE</div>
-        <h3>Framed in Daylight</h3>
-        <p>A calm afternoon by the window, and your smile on the screen.</p>
-      </div>
-    </article>
-
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('You Asked for a Photo','I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.')">
-        <div class="photo"><div><span>📸</span>images/moment6.png</div><img src="images/moment6.png" alt="You Asked for a Photo" onerror="this.style.display='none'"></div>
-        <div class="date">UNEXPECTED INVITE · PHOTOBOOTH</div>
-        <h3>You Asked for a Photo</h3>
-        <p>I only came to see you—leaving with these made my whole day.</p>
-      </div>
-    </article>
-
-    <article class="memory">
-      <div class="polaroid" onclick="openMemory('A Gift From You','Out of all the little things, this gift you gave me is still something I truly treasure. Thank you for thinking of me.')">
-        <div class="photo"><div><span>🎁</span>images/moment7.jpg</div><img src="images/moment7.jpg" alt="A Gift From You" onerror="this.style.display='none'"></div>
-        <div class="date">KEEPSAKE · FROM YOU</div>
-        <h3>A Gift From You</h3>
-        <p>Something you gave me that I genuinely love keeping close.</p>
-      </div>
-    </article>
-  </div>
-  <div class="hint">Place your converted images in an <code>images/</code> folder next to this HTML file before publishing.</div>
+  <div class="timeline" id="timeline"></div>
+  <div class="hint" data-i18n-html="mem_hint">Place your converted images in an <code>images/</code> folder next to this HTML file before publishing.</div>
 </section>
 
 <section class="string-gallery" id="snapshots">
   <div class="section-head">
-    <div class="eyebrow">Hung up to keep</div>
-    <h2>Little Snapshots</h2>
-    <p>A few extra frames clipped on a string—just little moments worth keeping around.</p>
+    <div class="eyebrow" data-i18n="snap_eyebrow">Hung up to keep</div>
+    <h2 data-i18n="snap_title">Little Snapshots</h2>
+    <p data-i18n="snap_desc">A few extra frames clipped on a string—just little moments worth keeping around.</p>
   </div>
   <div class="string-stage">
     <div class="string-line"></div>
-    <div class="string-row">
-      <div class="hanging-polaroid" onclick="openMemory('Snapshot 01','A small moment worth pinning up and smiling back at.')">
-        <div class="hanging-photo"><div>images1.jpg</div><img src="images/images1.jpg" alt="Snapshot 01" onerror="this.style.display='none'"></div>
-        <div class="hanging-caption">Little moment #1</div>
-      </div>
-      <div class="hanging-polaroid" onclick="openMemory('Snapshot 02','Another quiet piece of our everyday memories.')">
-        <div class="hanging-photo"><div>images2.jpg</div><img src="images/images2.jpg" alt="Snapshot 02" onerror="this.style.display='none'"></div>
-        <div class="hanging-caption">Little moment #2</div>
-      </div>
-      <div class="hanging-polaroid" onclick="openMemory('Twin Mood','Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.')">
-        <div class="hanging-photo"><div>images3.jpg</div><img src="images/images3.jpg" alt="Twin Mood" onerror="this.style.display='none'"></div>
-        <div class="hanging-caption">Twin Mood</div>
-      </div>
-      <div class="hanging-polaroid" onclick="openMemory('Snapshot 04','Just a frame that made me smile when I saw it again.')">
-        <div class="hanging-photo"><div>images4.jpg</div><img src="images/images4.jpg" alt="Snapshot 04" onerror="this.style.display='none'"></div>
-        <div class="hanging-caption">Little moment #4</div>
-      </div>
-      <div class="hanging-polaroid" onclick="openMemory('Snapshot 05','One more memory clipped onto the string.')">
-        <div class="hanging-photo"><div>images5.jpg</div><img src="images/images5.jpg" alt="Snapshot 05" onerror="this.style.display='none'"></div>
-        <div class="hanging-caption">Little moment #5</div>
-      </div>
-      <div class="hanging-polaroid" onclick="openMemory('Snapshot 06','Ending this little line with another gentle smile.')">
-        <div class="hanging-photo"><div>images6.jpg</div><img src="images/images6.jpg" alt="Snapshot 06" onerror="this.style.display='none'"></div>
-        <div class="hanging-caption">Little moment #6</div>
-      </div>
-    </div>
+    <div class="string-row" id="stringRow"></div>
   </div>
 </section>
 
 <section class="letter" id="letter">
   <div class="section-head">
-    <div class="eyebrow">A few words from the heart</div>
-    <h2>A Letter for You</h2>
+    <div class="eyebrow" data-i18n="letter_eyebrow">A few words from the heart</div>
+    <h2 data-i18n="letter_title">A Letter for You</h2>
   </div>
   <div class="letter-card">
-    <h2>Dear Panda,</h2>
-    <p>Merry Christmas. 🎄</p>
-    <p>I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.</p>
-    <p>Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.</p>
-    <p>Please keep taking good care of yourself—eat well, get real rest, do not push yourself too hard, and stay surrounded by people who are kind to you.</p>
-    <p>I do not need to rush or predict what comes next. I am simply grateful to know you, and whenever I see you happy, I feel genuinely glad for you.</p>
-    <p>Wishing you steady peace, small joys, and days that treat you gently in the year ahead.</p>
-    <div class="sign">With warmth, Palm ♡</div>
+    <h2 data-i18n="letter_greeting">Dear Panda,</h2>
+    <p data-i18n="letter_p1">Merry Christmas.</p>
+    <p data-i18n="letter_p2">I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.</p>
+    <p data-i18n="letter_p3">Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.</p>
+    <p data-i18n="letter_p4">Please keep taking good care of yourself—eat well, get real rest, do not push yourself too hard, and stay surrounded by people who are kind to you.</p>
+    <p data-i18n="letter_p5">I do not need to rush or predict what comes next. I am simply grateful to know you, and whenever I see you happy, I feel genuinely glad for you.</p>
+    <p data-i18n="letter_p6">Wishing you steady peace, small joys, and days that treat you gently in the year ahead.</p>
+    <div class="sign" data-i18n="letter_sign">With warmth, Palm ♡</div>
   </div>
 </section>
 
 <section class="wishes" id="wishes">
   <div class="section-head">
-    <div class="eyebrow">Five little wishes</div>
-    <h2>My Wishes for You</h2>
-    <p>Tap each star to open a small wish.</p>
+    <div class="eyebrow" data-i18n="wish_eyebrow">Five little wishes</div>
+    <h2 data-i18n="wish_title">My Wishes for You</h2>
+    <p data-i18n="wish_desc">Tap each star to open a small wish.</p>
   </div>
-  <div class="wish-grid">
-    <div class="wish" onclick="openMemory('Be Healthy','May you eat well, sleep deeply, and feel strong in body and mind.')"><div class="star">✦</div><h3>Be Healthy</h3><p>Take care of yourself.</p></div>
-    <div class="wish" onclick="openMemory('Be Happy','May everyday life bring you small, unhurried reasons to smile.')"><div class="star">✧</div><h3>Be Happy</h3><p>Warmth in little things.</p></div>
-    <div class="wish" onclick="openMemory('Good People','May you be surrounded by thoughtful people who listen and understand.')"><div class="star">✦</div><h3>Good People</h3><p>Kindness around you.</p></div>
-    <div class="wish" onclick="openMemory('Take a Break','On tired days, it is okay to step back. You never have to carry everything alone.')"><div class="star">✧</div><h3>Take a Break</h3><p>Rest when you need it.</p></div>
-    <div class="wish" onclick="openMemory('Beautiful Year','May the new year bring steady comfort, growth, and good surprises.')"><div class="star">✦</div><h3>Beautiful Year</h3><p>A gentle year ahead.</p></div>
-  </div>
+  <div class="wish-grid" id="wishGrid"></div>
 </section>
 
 <section class="gift" id="surprise">
   <div class="section-head">
-    <div class="eyebrow">One last little thing</div>
-    <h2>A Special Surprise</h2>
-    <p>Tap the gift box to open a small Christmas card you can keep.</p>
+    <div class="eyebrow" data-i18n="gift_eyebrow">One last little thing</div>
+    <h2 data-i18n="gift_title">A Special Surprise</h2>
+    <p data-i18n="gift_desc">Tap the gift box to open a small Christmas card you can keep.</p>
   </div>
-  <button class="giftbox" type="button" aria-label="Open Christmas gift card" aria-expanded="false" onclick="toggleGiftCard(this)">🎁</button>
+  <button class="giftbox" type="button" aria-label="Open Christmas gift card" aria-expanded="false" onclick="toggleGiftCard(this)">
+    <svg id="giftIcon" viewBox="0 0 96 96" width="84" height="84" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <rect x="16" y="42" width="64" height="40" rx="6" fill="rgba(215,185,120,0.16)"/>
+      <rect x="12" y="28" width="72" height="14" rx="4" fill="#fffaf0" stroke="#fffaf0"/>
+      <line x1="48" y1="28" x2="48" y2="82" stroke="#8f3543" stroke-width="4"/>
+      <path d="M48 28c-6-12-20-14-22-5-2 8 9 11 22 5zm0 0c6-12 20-14 22-5 2 8-9 11-22 5z" stroke="#e4c98d"/>
+    </svg>
+  </button>
 
   <div class="secret" id="secret">
     <div class="gift-card" id="giftCard">
-      <div class="gift-card-ornament">✦   Christmas Gift Card   ✦</div>
-      <h3 class="gift-card-title">For Panda</h3>
-      <div class="gift-card-sub">Your Choice · No Strings Attached</div>
+      <div class="gift-card-ornament" data-i18n="card_ornament">✦   Christmas Gift Card   ✦</div>
+      <h3 class="gift-card-title" data-i18n="card_title">For Panda</h3>
+      <div class="gift-card-sub" data-i18n="card_sub">Your Choice · No Strings Attached</div>
       <div class="gift-card-divider"></div>
-      <p class="gift-card-copy">“I want to give you something that makes you happy. You get to choose.”</p>
-      <p class="gift-card-note">Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.</p>
+      <p class="gift-card-copy" data-i18n="card_copy">“I want to give you something that makes you happy. You get to choose.”</p>
+      <p class="gift-card-note" data-i18n="card_note">Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.</p>
       <div class="gift-card-meta">
-        <span>Valid: Whenever you feel like it · December 2026</span>
-        <span class="gift-card-sig">With care, Palm ♡</span>
+        <span data-i18n="card_valid">Valid: Whenever you feel like it · December 2026</span>
+        <span class="gift-card-sig" data-i18n="card_sig">With care, Palm ♡</span>
       </div>
     </div>
-    <div class="gift-actions">
-      <button class="btn" type="button" id="downloadCardBtn" onclick="downloadGiftCardPng()">Download Gift Card (PNG)</button>
-      <div class="download-status" id="downloadStatus" role="status" aria-live="polite"></div>
-      <div class="no-pressure">No need to reply right away—just keep this if you like it.</div>
-    </div>
+    <div class="no-pressure" data-i18n="no_pressure">No need to reply right away—just keep this if you like it.</div>
   </div>
 </section>
 
 <footer>
-  <strong>A Little Christmas for Panda</strong><br>
-  Made with warmth, care, and a little bit of magic.<br>
-  December 2026 · From Palm ♡
+  <strong data-i18n="footer_title">A Little Christmas for Panda</strong><br>
+  <span data-i18n="footer_sub">Made with warmth, care, and a little bit of magic.</span><br>
+  <span data-i18n="footer_meta">December 2026 · From Palm ♡</span>
 </footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeMemory()">
   <div class="modalbox">
     <button class="close" type="button" aria-label="Close" onclick="closeMemory()">×</button>
-    <div style="color:#b28c50">✦ A LITTLE MEMORY ✦</div>
+    <div style="color:#b28c50" data-i18n="modal_tag">✦ A LITTLE MEMORY ✦</div>
     <h3 id="modalTitle"></h3>
     <p id="modalText"></p>
-    <button class="btn" type="button" onclick="closeMemory()">Keep this moment</button>
+    <button class="btn" type="button" onclick="closeMemory()" data-i18n="modal_btn">Keep this moment</button>
   </div>
 </div>
 
 <script>
-function openMemory(title,text){
-  document.getElementById('modalTitle').textContent=title;
-  document.getElementById('modalText').textContent=text;
+const I18N = {
+  en: {
+    brand: '✦ A Little Christmas',
+    nav_winter: 'Winter', nav_memories: 'Our Moments', nav_snapshots: 'Snapshots', nav_letter: 'A Letter', nav_wishes: 'Wishes', nav_surprise: 'Surprise',
+    lang_btn: 'TH',
+    hero_eyebrow: 'December · A little gift made with care',
+    hero_title: 'A Little Christmas<br><em>for Panda</em>',
+    hero_sub: 'Some moments are small, some are unforgettable.<br>Here is a little place made just for you.',
+    hero_cta: 'Open your little world ✦',
+    scroll_hint: 'SCROLL TO EXPLORE · ↓',
+    winter_eyebrow: 'A quiet winter night', winter_title: 'A Little Winter World',
+    winter_desc: 'On cold evenings, I hope there is always a soft light keeping your world warm.',
+    winter_note: 'Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.',
+    mem_eyebrow: 'The little things we keep', mem_title: 'Our Little Moments',
+    mem_desc: 'Every story has a beginning, and some memories carry more warmth than we realize.<br>Tap any card to read the note behind it.',
+    mem_hint: 'Place your converted images in an <code>images/</code> folder next to this HTML file before publishing.',
+    snap_eyebrow: 'Hung up to keep', snap_title: 'Little Snapshots',
+    snap_desc: 'A few extra frames clipped on a string—just little moments worth keeping around.',
+    letter_eyebrow: 'A few words from the heart', letter_title: 'A Letter for You', letter_greeting: 'Dear Panda,',
+    letter_p1: 'Merry Christmas.',
+    letter_p2: 'I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.',
+    letter_p3: 'Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.',
+    letter_p4: 'Please keep taking good care of yourself—eat well, get real rest, do not push yourself too hard, and stay surrounded by people who are kind to you.',
+    letter_p5: 'I do not need to rush or predict what comes next. I am simply grateful to know you, and whenever I see you happy, I feel genuinely glad for you.',
+    letter_p6: 'Wishing you steady peace, small joys, and days that treat you gently in the year ahead.',
+    letter_sign: 'With warmth, Palm ♡',
+    wish_eyebrow: 'Five little wishes', wish_title: 'My Wishes for You', wish_desc: 'Tap each star to open a small wish.',
+    gift_eyebrow: 'One last little thing', gift_title: 'A Special Surprise', gift_desc: 'Tap the gift box to open a small Christmas card you can keep.',
+    card_ornament: '✦   Christmas Gift Card   ✦', card_title: 'For Panda', card_sub: 'Your Choice · No Strings Attached',
+    card_copy: '“I want to give you something that makes you happy. You get to choose.”',
+    card_note: 'Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.',
+    card_valid: 'Valid: Whenever you feel like it · December 2026', card_sig: 'With care, Palm ♡',
+    no_pressure: 'No need to reply right away—just keep this if you like it.',
+    footer_title: 'A Little Christmas for Panda', footer_sub: 'Made with warmth, care, and a little bit of magic.', footer_meta: 'December 2026 · From Palm ♡',
+    modal_tag: '✦ A LITTLE MEMORY ✦', modal_btn: 'Keep this moment',
+    music_on: '♫ Music: On', music_off: '♫ Music: Off'
+  },
+  th: {
+    brand: '✦ คริสต์มาสเล็ก ๆ',
+    nav_winter: 'ฤดูหนาว', nav_memories: 'โมเมนต์ของเรา', nav_snapshots: 'ภาพแขวน', nav_letter: 'จดหมาย', nav_wishes: 'คำอวยพร', nav_surprise: 'เซอร์ไพรส์',
+    lang_btn: 'EN',
+    hero_eyebrow: 'ธันวาคม · ของขวัญเล็ก ๆ ที่ตั้งใจทำให้',
+    hero_title: 'คริสต์มาสเล็ก ๆ<br><em>แด่แพนด้า</em>',
+    hero_sub: 'บางเรื่องเล็กน้อย แต่บางโมเมนต์ก็จำได้ไม่ลืม<br>พื้นที่เล็ก ๆ หน้านี้ทำไว้ให้แพนด้าโดยเฉพาะ',
+    hero_cta: 'เปิดโลกเล็ก ๆ ของคุณ ✦',
+    scroll_hint: 'เลื่อนลงเพื่อดูต่อ · ↓',
+    winter_eyebrow: 'ค่ำคืนฤดูหนาวที่เงียบสงบ', winter_title: 'โลกฤดูหนาวใบเล็ก',
+    winter_desc: 'ในคืนที่อากาศเย็น ขอให้มีแสงนุ่ม ๆ คอยทำให้โลกของแพนด้าอุ่นอยู่เสมอ',
+    winter_note: 'หายใจช้า ๆ แล้วปล่อยให้หิมะโปรยลงมาสักพักนะ<br>ขอให้คืนนี้เบาและสบายใจสำหรับแพนด้า',
+    mem_eyebrow: 'เรื่องเล็ก ๆ ที่ยังเก็บไว้', mem_title: 'โมเมนต์เล็ก ๆ ของเรา',
+    mem_desc: 'ทุกเรื่องมีจุดเริ่มต้น และบางความทรงจำก็อบอุ่นกว่าที่คิด<br>แตะที่การ์ดเพื่ออ่านบันทึกข้างในได้เลย',
+    mem_hint: 'วางไฟล์รูปที่แปลงแล้วไว้ในโฟลเดอร์ <code>images/</code> ข้างไฟล์ HTML ก่อนอัปโหลด',
+    snap_eyebrow: 'หนีบเก็บไว้ดู', snap_title: 'ภาพเล็ก ๆ บนเชือก',
+    snap_desc: 'อีกไม่กี่เฟรมที่อยากแขวนเก็บไว้ เป็นความทรงจำน่ารัก ๆ ที่นึกถึงทีไรก็ยิ้ม',
+    letter_eyebrow: 'ถ้อยคำจากใจ', letter_title: 'จดหมายถึงแพนด้า', letter_greeting: 'ถึงแพนด้า,',
+    letter_p1: 'สุขสันต์วันคริสต์มาสนะ',
+    letter_p2: 'ไม่รู้ว่ามุมเล็ก ๆ บนหน้าเว็บนี้จะทำให้วันของแพนด้าสว่างขึ้นได้แค่ไหน แต่แค่ทำให้ยิ้มได้เบา ๆ สักครั้งก็เกินพอแล้ว',
+    letter_p3: 'ขอบคุณที่เป็นส่วนหนึ่งของความทรงจำดี ๆ หลายอย่าง แค่การคุยธรรมดาหรือทักทายกันในแต่ละวันก็มีความหมายมากแล้ว',
+    letter_p4: 'ดูแลตัวเองดี ๆ ด้วยนะ กินให้อิ่ม พักผ่อนให้พอ อย่าฝืนตัวเองมากเกินไป และขอให้รายล้อมไปด้วยคนใจดี',
+    letter_p5: 'ไม่ต้องรีบหรือคาดเดาอะไรล่วงหน้า แค่ดีใจที่ได้รู้จัก และเวลาเห็นแพนด้ามีความสุขก็พลอยดีใจตามไปด้วยจริง ๆ',
+    letter_p6: 'ขอให้ปีต่อจากนี้มีความสงบ ความสุขเล็ก ๆ และวันที่อ่อนโยนกับแพนด้าเสมอ',
+    letter_sign: 'ด้วยความอบอุ่น, ปาล์ม ♡',
+    wish_eyebrow: 'ห้าคำอวยพรเล็ก ๆ', wish_title: 'คำอวยพรจากผม', wish_desc: 'แตะที่แต่ละดวงดาวเพื่อเปิดอ่านคำอวยพร',
+    gift_eyebrow: 'สิ่งสุดท้ายเล็ก ๆ', gift_title: 'เซอร์ไพรส์พิเศษ', gift_desc: 'แตะที่กล่องของขวัญเพื่อเปิดการ์ดคริสต์มาสเก็บไว้',
+    card_ornament: '✦   การ์ดของขวัญคริสต์มาส   ✦', card_title: 'แด่แพนด้า', card_sub: 'ตามใจแพนด้าเลย · ไม่มีเงื่อนไข',
+    card_copy: '“อยากให้อะไรที่ทำให้แพนด้ามีความสุข แพนด้าเป็นคนเลือกเองนะ”',
+    card_note: 'จะเป็นของอร่อย หนังสือ ค่ำคืนสบาย ๆ หรือของที่เล็งไว้นานแล้ว เลือกสิ่งที่ใช่สำหรับแพนด้าได้เลย ตอนไหนก็ได้ที่อยากได้',
+    card_valid: 'ใช้ได้: ตอนไหนที่อยากใช้ · ธันวาคม 2026', card_sig: 'ด้วยความห่วงใย, ปาล์ม ♡',
+    no_pressure: 'ไม่ต้องรีบตอบกลับทันทีนะ เก็บไว้ดูเล่นได้เลยถ้าชอบ',
+    footer_title: 'คริสต์มาสเล็ก ๆ แด่แพนด้า', footer_sub: 'ทำด้วยความอบอุ่น ความตั้งใจ และความมหัศจรรย์เล็ก ๆ', footer_meta: 'ธันวาคม 2026 · จากปาล์ม ♡',
+    modal_tag: '✦ ความทรงจำเล็ก ๆ ✦', modal_btn: 'เก็บโมเมนต์นี้ไว้',
+    music_on: '♫ เพลง: เปิด', music_off: '♫ เพลง: ปิด'
+  }
+};
+
+const MOMENTS = [
+  {
+    type: 'single', src: 'images/moment1.jpg', alt: 'Just Dinner, Just Us', icon: 'meal',
+    date: { en: 'FIRST MEAL · NOT A DATE', th: 'มื้อแรก · ไม่ใช่เดท' },
+    title: { en: 'Just Dinner, Just Us', th: 'แค่กินข้าวกันสองคน' },
+    short: { en: 'Our first meal out together—nothing fancy, just an easy evening.', th: 'มื้อแรกที่ออกไปกินด้วยกัน ไม่หวือหวา แค่เป็นเย็นที่สบายใจ' },
+    note: { en: 'The very first time we went out to eat, just the two of us. Not a date, nothing too serious—just a simple meal that felt surprisingly comfortable and easy.', th: 'ครั้งแรกที่ออกไปกินข้าวด้วยกันแค่สองคน ไม่ได้นับเป็นเดท ไม่ได้จริงจังอะไร แค่เป็นมื้อเรียบ ๆ ที่สบายใจกว่าที่คิด' }
+  },
+  {
+    type: 'pair',
+    srcs: ['images/moment2a.jpg', 'images/moment2b.jpg'],
+    alts: ['Clinic Visit', 'Sushiro'],
+    date: { en: 'TAKING CARE · SUSHIRO', th: 'ดูแลกัน · ซูชิโระ' },
+    title: { en: 'Clinic Visit, Then Sushi', th: 'หาหมอเสร็จ แล้วต่อซูชิโระ' },
+    short: { en: 'From checking your back to sharing plates at Sushiro.', th: 'จากเช็กอาการปวดหลัง ไปต่อจานเล็ก ๆ ที่ซูชิโระ' },
+    note: { en: 'Your back was hurting, so we went to see the doctor first—and afterward, a quiet Sushiro stop felt like the best small comfort.', th: 'ตอนนั้นแพนด้าปวดหลังเลยไปหาหมอก่อน แล้วแวะซูชิโระต่อ เป็นความสบายใจเล็ก ๆ ที่ดีมาก' }
+  },
+  {
+    type: 'pair',
+    srcs: ['images/moment3a.jpg', 'images/moment3b.jpg'],
+    alts: ['The Phone Thief 1', 'The Phone Thief 2'],
+    date: { en: 'CAUGHT IN THE ACT · PLAYFUL', th: 'แอบถ่าย · ขี้เล่น' },
+    title: { en: 'The Phone Thief', th: 'จอมแอบถ่าย' },
+    short: { en: 'A sneaky camera takeover that left behind the cutest surprise.', th: 'แอบหยิบกล้องไปถ่ายทิ้งไว้ เป็นเซอร์ไพรส์ที่น่ารักมาก' },
+    note: { en: 'Someone quietly borrowed my phone and left behind these two frames. Still one of my favorite surprises in my gallery.', th: 'มีคนแอบเอาโทรศัพท์ไปถ่ายทิ้งไว้สองรูปนี้ ยังเป็นหนึ่งในเซอร์ไพรส์ที่ชอบที่สุดในเครื่อง' }
+  },
+  {
+    type: 'pair',
+    srcs: ['images/moment4a.jpg', 'images/moment4b.jpg'],
+    alts: ['First Visit', 'Second Visit'],
+    date: { en: 'FIRST REPEAT · TWO VISITS', th: 'ร้านซ้ำร้านแรก · 2 รอบ' },
+    title: { en: 'First Repeat Spot', th: 'ร้านซ้ำร้านแรกของเรา' },
+    short: { en: 'The first place we liked enough to come back for round two.', th: 'ร้านแรกที่ติดใจจนกลับมากินซ้ำรอบสอง' },
+    note: { en: 'The very first restaurant we came back to a second time. Good ramen, cold soba, and seeing you genuinely enjoy it made the return trip even better.', th: 'ร้านแรกที่กลับมากินซ้ำรอบสอง ราเมง โซบะเย็น แล้วเห็นแพนด้าเอ็นจอยยิ่งทำให้มื้อนั้นดีขึ้นไปอีก' }
+  },
+  {
+    type: 'single', src: 'images/moment5.jpg', alt: 'Framed in Daylight', icon: 'sun',
+    date: { en: 'WINDOW LIGHT · QUIET PAUSE', th: 'แสงริมหน้าต่าง · พักใจ' },
+    title: { en: 'Framed in Daylight', th: 'กรอบแสงยามบ่าย' },
+    short: { en: 'A calm afternoon by the window, and your smile on the screen.', th: 'บ่ายสงบ ๆ ริมหน้าต่าง กับรอยยิ้มที่อยู่ในเฟรม' },
+    note: { en: 'Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.', th: 'แสงนุ่ม ๆ ผ่านกระจก จังหวะพักใจกลางวัน และรอยยิ้มที่ติดอยู่ในภาพ' }
+  },
+  {
+    type: 'single', src: 'images/moment6.png', alt: 'You Asked for a Photo', icon: 'camera',
+    date: { en: 'UNEXPECTED INVITE · PHOTOBOOTH', th: 'คำชวนที่ไม่ทันตั้งตัว · โฟโต้บูธ' },
+    title: { en: 'You Asked for a Photo', th: 'แพนด้าชวนถ่ายรูป' },
+    short: { en: 'I only came to see you—leaving with these made my whole day.', th: 'ตอนแรกแค่อยากเจอเฉย ๆ ได้รูปกลับมาก็ดีใจทั้งวัน' },
+    note: { en: 'I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.', th: 'ตอนนั้นแค่อยากเจอเฉย ๆ ไม่คิดว่าจะชวนถ่ายโฟโต้บูธ พอได้รูปติดมือกลับมาคือดีใจมากจริง ๆ' }
+  },
+  {
+    type: 'single', src: 'images/moment7.jpg', alt: 'A Gift From You', icon: 'gift',
+    date: { en: 'KEEPSAKE · FROM YOU', th: 'ของที่ระลึก · จากแพนด้า' },
+    title: { en: 'A Gift From You', th: 'ของที่แพนด้าให้' },
+    short: { en: 'Something you gave me that I genuinely love keeping close.', th: 'ของที่แพนด้าให้มา ชอบมากและอยากเก็บไว้ใกล้ ๆ' },
+    note: { en: 'Out of all the little things, this gift you gave me is still something I truly treasure. Thank you for thinking of me.', th: 'ในบรรดาเรื่องเล็ก ๆ ทั้งหมด ของที่แพนด้าให้มายังเป็นสิ่งที่ชอบมากเสมอ ขอบคุณที่นึกถึงกันนะ' }
+  }
+];
+
+const SNAPSHOTS = [
+  { src: 'images/images1.jpg', alt: 'Snapshot 01', cap: { en: 'Little moment #1', th: 'โมเมนต์เล็ก #1' }, title: { en: 'Snapshot 01', th: 'ภาพแขวน 01' }, note: { en: 'A small moment worth pinning up and smiling back at.', th: 'โมเมนต์เล็ก ๆ ที่หนีบไว้ดูแล้วก็ยิ้มตาม' } },
+  { src: 'images/images2.jpg', alt: 'Snapshot 02', cap: { en: 'Little moment #2', th: 'โมเมนต์เล็ก #2' }, title: { en: 'Snapshot 02', th: 'ภาพแขวน 02' }, note: { en: 'Another quiet piece of our everyday memories.', th: 'อีกชิ้นส่วนเงียบ ๆ ของความทรงจำในแต่ละวัน' } },
+  { src: 'images/images3.jpg', alt: 'Twin Mood', cap: { en: 'Twin Mood', th: 'หน้าเหมือนกันเป๊ะ' }, title: { en: 'Twin Mood', th: 'หน้าเหมือนกันเป๊ะ' }, note: { en: 'Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.', th: 'คู่กับน้องแมวทำหน้าย่นเหมือนกันเป๊ะ ยังเป็นรูปที่ขำและเอ็นดูไม่เปลี่ยน' } },
+  { src: 'images/images4.jpg', alt: 'Snapshot 04', cap: { en: 'Little moment #4', th: 'โมเมนต์เล็ก #4' }, title: { en: 'Snapshot 04', th: 'ภาพแขวน 04' }, note: { en: 'Just a frame that made me smile when I saw it again.', th: 'เฟรมที่กลับมาเปิดดูทีไรก็ยังยิ้มได้' } },
+  { src: 'images/images5.jpg', alt: 'Snapshot 05', cap: { en: 'Little moment #5', th: 'โมเมนต์เล็ก #5' }, title: { en: 'Snapshot 05', th: 'ภาพแขวน 05' }, note: { en: 'One more memory clipped onto the string.', th: 'อีกหนึ่งความทรงจำที่หนีบไว้บนเชือกเส้นนี้' } },
+  { src: 'images/images6.jpg', alt: 'Snapshot 06', cap: { en: 'Little moment #6', th: 'โมเมนต์เล็ก #6' }, title: { en: 'Snapshot 06', th: 'ภาพแขวน 06' }, note: { en: 'Ending this little line with another gentle smile.', th: 'ปิดท้ายแถวนี้ด้วยรอยยิ้มสบาย ๆ อีกหนึ่งรูป' } }
+];
+
+const WISHES = [
+  { star: '✦', title: { en: 'Be Healthy', th: 'สุขภาพดี' }, short: { en: 'Take care of yourself.', th: 'ดูแลตัวเองนะ' }, note: { en: 'May you eat well, sleep deeply, and feel strong in body and mind.', th: 'ขอให้กินอิ่ม นอนหลับลึก และแข็งแรงทั้งกายและใจ' } },
+  { star: '✧', title: { en: 'Be Happy', th: 'มีความสุข' }, short: { en: 'Warmth in little things.', th: 'อุ่นใจในเรื่องเล็ก ๆ' }, note: { en: 'May everyday life bring you small, unhurried reasons to smile.', th: 'ขอให้แต่ละวันมีเหตุผลเล็ก ๆ ให้ยิ้มได้แบบไม่ต้องรีบ' } },
+  { star: '✦', title: { en: 'Good People', th: 'เจอคนดี ๆ' }, short: { en: 'Kindness around you.', th: 'รายล้อมด้วยความใจดี' }, note: { en: 'May you be surrounded by thoughtful people who listen and understand.', th: 'ขอให้รายล้อมไปด้วยคนที่ใส่ใจ รับฟัง และเข้าใจแพนด้า' } },
+  { star: '✧', title: { en: 'Take a Break', th: 'ได้พักบ้าง' }, short: { en: 'Rest when you need it.', th: 'เหนื่อยก็พักได้นะ' }, note: { en: 'On tired days, it is okay to step back. You never have to carry everything alone.', th: 'วันที่เหนื่อย ถอยออกมาพักได้เสมอ ไม่ต้องแบกทุกอย่างไว้คนเดียว' } },
+  { star: '✦', title: { en: 'Beautiful Year', th: 'ปีที่ดีงาม' }, short: { en: 'A gentle year ahead.', th: 'ปีที่อ่อนโยนกับใจ' }, note: { en: 'May the new year bring steady comfort, growth, and good surprises.', th: 'ขอให้ปีใหม่มีทั้งความสบายใจ การเติบโต และเรื่องดี ๆ ที่คาดไม่ถึง' } }
+];
+
+let lang = 'en';
+
+function iconSvg(kind) {
+  if (kind === 'camera') return '<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
+  if (kind === 'sun') return '<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>';
+  if (kind === 'gift') return '<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1s4 2 6 1zm0 0c2-4 6-4 6-1s-4 2-6 1z"/></svg>';
+  return '<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="7"/><path d="M5 13h14M12 6c0-2 2-3 2-4"/></svg>';
+}
+
+function renderDynamicSections() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = MOMENTS.map((m) => {
+    const media = m.type === 'pair'
+      ? `<div class="photo-pair">
+          <div class="photo-slot"><div>${m.srcs[0].replace('images/','')}</div><img src="${m.srcs[0]}" alt="${m.alts[0]}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+          <div class="photo-slot"><div>${m.srcs[1].replace('images/','')}</div><img src="${m.srcs[1]}" alt="${m.alts[1]}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+        </div>`
+      : `<div class="photo"><div>${iconSvg(m.icon)}${m.src}</div><img src="${m.src}" alt="${m.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`;
+    const t = m.title[lang].replace(/'/g, "\\'");
+    const n = m.note[lang].replace(/'/g, "\\'");
+    return `<article class="memory">
+      <div class="polaroid" onclick="openMemory('${t}','${n}')">
+        ${media}
+        <div class="date">${m.date[lang]}</div>
+        <h3>${m.title[lang]}</h3>
+        <p>${m.short[lang]}</p>
+      </div>
+    </article>`;
+  }).join('');
+
+  const sr = document.getElementById('stringRow');
+  sr.innerHTML = SNAPSHOTS.map((s) => {
+    const t = s.title[lang].replace(/'/g, "\\'");
+    const n = s.note[lang].replace(/'/g, "\\'");
+    return `<div class="hanging-polaroid" onclick="openMemory('${t}','${n}')">
+      <div class="hanging-photo"><div>${s.src.replace('images/','')}</div><img src="${s.src}" alt="${s.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+      <div class="hanging-caption">${s.cap[lang]}</div>
+    </div>`;
+  }).join('');
+
+  const wg = document.getElementById('wishGrid');
+  wg.innerHTML = WISHES.map((w) => {
+    const t = w.title[lang].replace(/'/g, "\\'");
+    const n = w.note[lang].replace(/'/g, "\\'");
+    return `<div class="wish" onclick="openMemory('${t}','${n}')">
+      <div class="star">${w.star}</div>
+      <h3>${w.title[lang]}</h3>
+      <p>${w.short[lang]}</p>
+    </div>`;
+  }).join('');
+}
+
+function applyLang() {
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const k = el.getAttribute('data-i18n-html');
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  document.getElementById('langBtn').textContent = dict.lang_btn;
+  const b = document.getElementById('musicBtn');
+  b.textContent = playing ? dict.music_on : dict.music_off;
+  renderDynamicSections();
+}
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'en' ? 'th' : 'en';
+  applyLang();
+});
+
+function openMemory(title, text) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
   document.getElementById('modal').classList.add('show');
 }
-function closeMemory(){document.getElementById('modal').classList.remove('show');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMemory();});
+function closeMemory() { document.getElementById('modal').classList.remove('show'); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMemory(); });
 
-function toggleGiftCard(btn){
-  const secret=document.getElementById('secret');
-  const isOpen=secret.classList.toggle('show');
-  btn.textContent=isOpen?'🎀':'🎁';
-  btn.setAttribute('aria-expanded',String(isOpen));
+function toggleGiftCard(btn) {
+  const secret = document.getElementById('secret');
+  const isOpen = secret.classList.toggle('show');
+  btn.setAttribute('aria-expanded', String(isOpen));
+  document.getElementById('giftIcon').style.transform = isOpen ? 'scale(0.95)' : 'none';
 }
 
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){
-  const words=text.split(' ');
-  let line='';
-  let currentY=y;
-  for(let i=0;i<words.length;i++){
-    const testLine=line?line+' '+words[i]:words[i];
-    if(ctx.measureText(testLine).width>maxWidth&&line){
-      ctx.fillText(line,x,currentY);
-      line=words[i];
-      currentY+=lineHeight;
-    }else{
-      line=testLine;
-    }
+// Smooth mobile-friendly snow canvas
+const canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
+let flakes = [], lastTime = 0, scrollPauseUntil = 0;
+window.addEventListener('scroll', () => { scrollPauseUntil = performance.now() + 90; }, { passive: true });
+
+function resize() {
+  const isMobile = innerWidth < 768;
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
+  canvas.width = Math.floor(innerWidth * dpr);
+  canvas.height = Math.floor(innerHeight * dpr);
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const count = isMobile ? 28 : Math.min(72, Math.floor(innerWidth / 16));
+  flakes = Array.from({ length: count }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.8 + 0.7,
+    s: Math.random() * 26 + 14,
+    w: Math.random() * 14 - 7
+  }));
+}
+
+function draw(now) {
+  const dt = Math.min((now - lastTime) / 1000 || 0.016, 0.05);
+  lastTime = now;
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  ctx.fillStyle = 'rgba(255,255,255,0.78)';
+  const factor = now < scrollPauseUntil ? 0.35 : 1;
+  ctx.beginPath();
+  for (let i = 0; i < flakes.length; i++) {
+    const f = flakes[i];
+    ctx.moveTo(f.x + f.r, f.y);
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    f.y += f.s * dt * factor;
+    f.x += f.w * dt * factor;
+    if (f.y > innerHeight + 6) { f.y = -6; f.x = Math.random() * innerWidth; }
+    if (f.x < -6) f.x = innerWidth + 6;
+    if (f.x > innerWidth + 6) f.x = -6;
   }
-  if(line){ctx.fillText(line,x,currentY);currentY+=lineHeight;}
-  return currentY;
+  ctx.fill();
+  requestAnimationFrame(draw);
 }
+addEventListener('resize', resize, { passive: true });
+resize();
+requestAnimationFrame(draw);
+renderDynamicSections();
 
-async function downloadGiftCardPng(){
-  const statusEl=document.getElementById('downloadStatus');
-  statusEl.textContent='Preparing your gift card...';
-  try{
-    if(document.fonts&&document.fonts.ready){await document.fonts.ready;}
-    const w=1400,h=900;
-    const c=document.createElement('canvas');
-    c.width=w;c.height=h;
-    const ctx=c.getContext('2d');
-
-    const bg=ctx.createLinearGradient(0,0,w,h);
-    bg.addColorStop(0,'#1c473c');
-    bg.addColorStop(1,'#102b25');
-    ctx.fillStyle=bg;
-    ctx.fillRect(0,0,w,h);
-
-    ctx.fillStyle='rgba(215,185,120,0.32)';
-    [[110,120,18],[1290,140,22],[140,780,20],[1270,760,16]].forEach(([x,y,s])=>{
-      ctx.font=`${s}px "Playfair Display", Georgia, serif`;
-      ctx.fillText('✦',x,y);
-    });
-
-    const padX=120,padY=95,cardW=w-padX*2,cardH=h-padY*2;
-    const cardGrad=ctx.createLinearGradient(padX,padY,padX+cardW,padY+cardH);
-    cardGrad.addColorStop(0,'#fffaf0');
-    cardGrad.addColorStop(1,'#f4ead4');
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(padX,padY,cardW,cardH,28);
-    ctx.fillStyle=cardGrad;
-    ctx.fill();
-    ctx.lineWidth=3;
-    ctx.strokeStyle='#d7b978';
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.roundRect(padX+24,padY+24,cardW-48,cardH-48,20);
-    ctx.lineWidth=1.5;
-    ctx.strokeStyle='rgba(215,185,120,0.7)';
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.textAlign='center';
-    ctx.fillStyle='#8f3543';
-    ctx.font='600 20px "DM Sans", sans-serif';
-    ctx.fillText('✦   CHRISTMAS GIFT CARD   ✦',w/2,padY+105);
-
-    ctx.fillStyle='#173b32';
-    ctx.font='italic 600 72px "Playfair Display", Georgia, serif';
-    ctx.fillText('For Panda',w/2,padY+188);
-
-    ctx.fillStyle='#8c6d33';
-    ctx.font='500 21px "DM Sans", sans-serif';
-    ctx.fillText('YOUR CHOICE · NO STRINGS ATTACHED',w/2,padY+235);
-
-    ctx.strokeStyle='#d7b978';
-    ctx.lineWidth=2;
-    ctx.beginPath();
-    ctx.moveTo(w/2-90,padY+272);
-    ctx.lineTo(w/2+90,padY+272);
-    ctx.stroke();
-
-    ctx.fillStyle='#27372f';
-    ctx.font='italic 42px "Playfair Display", Georgia, serif';
-    const nextY=wrapText(ctx,'“I want to give you something that makes you happy. You get to choose.”',w/2,padY+345,860,60);
-
-    ctx.fillStyle='#5e665d';
-    ctx.font='400 24px "DM Sans", sans-serif';
-    wrapText(ctx,'Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.',w/2,nextY+26,820,38);
-
-    const footY=padY+cardH-78;
-    ctx.strokeStyle='rgba(143,53,67,0.22)';
-    ctx.lineWidth=1.5;
-    ctx.beginPath();
-    ctx.moveTo(padX+70,footY-34);
-    ctx.lineTo(padX+cardW-70,footY-34);
-    ctx.stroke();
-
-    ctx.textAlign='left';
-    ctx.fillStyle='#5c665d';
-    ctx.font='400 22px "DM Sans", sans-serif';
-    ctx.fillText('Valid: Whenever you feel like it · December 2026',padX+70,footY+6);
-
-    ctx.textAlign='right';
-    ctx.fillStyle='#8f3543';
-    ctx.font='italic 34px "Playfair Display", Georgia, serif';
-    ctx.fillText('With care, Palm ♡',padX+cardW-70,footY+10);
-
-    const link=document.createElement('a');
-    link.download='Christmas-Gift-Card-for-Panda.png';
-    link.href=c.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    statusEl.textContent='Downloaded Christmas-Gift-Card-for-Panda.png';
-  }catch(err){
-    statusEl.textContent='Could not generate PNG automatically—try long-pressing the card to save.';
-  }
-}
-
-const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[];
-function resize(){const compact=innerWidth<900;canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:Math.min(compact?45:85,Math.floor(innerWidth/(compact?18:11)))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+0.5,s:Math.random()*0.8+0.3,w:Math.random()*0.5-0.25}))}
-function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(255,255,255,.8)';flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}if(f.x<0)f.x=canvas.width;if(f.x>canvas.width)f.x=0});requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
-
-// Optional gentle synthesized chime; no external audio file required.
-let audioCtx=null,playing=false,timer=null;
-document.getElementById('musicBtn').addEventListener('click',()=>{
-  const b=document.getElementById('musicBtn');
-  if(!playing){
-    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-    const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
-    let i=0;
-    timer=setInterval(()=>{
-      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type='sine';
-      o.frequency.value=notes[i++%notes.length];
-      g.gain.setValueAtTime(.0001,audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);
-      g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.8);
-      o.connect(g);g.connect(audioCtx.destination);
-      o.start();o.stop(audioCtx.currentTime+.85);
-    },650);
-    playing=true;b.textContent='♫ Music: On';
-  }else{
-    clearInterval(timer);audioCtx.close();playing=false;b.textContent='♫ Music: Off';
+let audioCtx = null, playing = false, timer = null;
+document.getElementById('musicBtn').addEventListener('click', () => {
+  const b = document.getElementById('musicBtn');
+  const dict = I18N[lang];
+  if (!playing) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+    let i = 0;
+    timer = setInterval(() => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = notes[i++ % notes.length];
+      g.gain.setValueAtTime(.0001, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.035, audioCtx.currentTime + .04);
+      g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + .8);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + .85);
+    }, 650);
+    playing = true; b.textContent = dict.music_on;
+  } else {
+    clearInterval(timer); audioCtx.close(); playing = false; b.textContent = dict.music_off;
   }
 });
 </script>
