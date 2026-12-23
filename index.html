@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little Christmas for Panda</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 :root{
   --pine:#132e27;
   --pine2:#1c3d35;
@@ -20,7 +20,7 @@
   --text-light:#e8e4d8;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--text-light);font-family:'DM Sans','Noto Sans Thai',sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--night);color:var(--text-light);font-family:'DM Sans',sans-serif;overflow-x:hidden}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:20;transform:translateZ(0);backface-visibility:hidden}
 nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 5vw;background:rgba(16,38,32,.94);color:#fff8eb;border-bottom:1px solid rgba(215,185,120,.15)}
 .brand{font-family:'Playfair Display',serif;letter-spacing:.04em;font-size:18px;white-space:nowrap}
@@ -35,7 +35,7 @@ section{padding:100px 7vw;position:relative}
 h1,h2,.serif{font-family:'Playfair Display',serif;font-weight:500}
 h1{font-size:clamp(46px,8vw,92px);line-height:1.05;margin:18px 0 8px}h1 em{color:#e4c98d;font-weight:500;font-style:italic}
 .hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 28px;max-width:520px}
-.btn{border:0;border-radius:30px;background:var(--gold);color:#20362c;padding:13px 23px;font:500 12px 'DM Sans','Noto Sans Thai',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0003}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
+.btn{border:0;border-radius:30px;background:var(--gold);color:#20362c;padding:13px 23px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0003}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
 .hero-art{width:clamp(92px,13vw,138px);height:clamp(92px,13vw,138px);margin:8px auto;color:var(--gold);filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
 .scrollhint{position:absolute;bottom:25px;font-size:10px;letter-spacing:.2em;color:#d6d2c3;opacity:.7}
 .section-head{text-align:center;max-width:650px;margin:0 auto 48px}
@@ -103,9 +103,9 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .letter{background:linear-gradient(180deg,#22313a 0%,#1a2c29 100%)}
 .letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 20px 45px rgba(0,0,0,.32);position:relative;color:var(--ink)}
 .letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}
-.letter-card h2{text-align:center;font-style:italic;font-size:40px;color:var(--pine)}
+.letter-card h2{text-align:center;font-style:italic;font-size:38px;color:var(--pine);margin-bottom:24px}
 .letter-card p{font-size:14px;line-height:2.15;color:#565f56;position:relative}
-.sign{font:italic 24px 'Playfair Display','Noto Sans Thai',serif;color:var(--wine);text-align:right;margin-top:30px}
+.sign{font:italic 24px 'Playfair Display',serif;color:var(--wine);text-align:right;margin-top:30px;line-height:1.4}
 
 .gift{background:radial-gradient(ellipse at center,#2c5246,#112620 72%);color:#fff8e9;text-align:center}.gift .section-head h2{color:#fff8e9}.gift .section-head p{color:#d8dfd3}.giftbox{width:118px;height:118px;display:inline-grid;place-items:center;cursor:pointer;filter:drop-shadow(0 15px 20px #0005);transition:.3s;animation:float 3s ease-in-out infinite;background:none;border:0;color:var(--gold)}.giftbox:hover{transform:scale(1.1) rotate(-4deg)}
 .secret{max-width:640px;margin:28px auto 0;display:none}.secret.show{display:block;animation:reveal .8s both}
@@ -115,10 +115,10 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .gift-card-title{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 6px;position:relative}
 .gift-card-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c6d33;margin-bottom:20px;position:relative}
 .gift-card-divider{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;position:relative}
-.gift-card-copy{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.65;color:#2c4038;max-width:490px;margin:0 auto 14px;position:relative}
+.gift-card-copy{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.65;color:#2c4038;max-width:490px;margin:0 auto 14px;position:relative}
 .gift-card-note{font-size:13px;line-height:1.85;color:#626b62;max-width:470px;margin:0 auto 22px;position:relative}
 .gift-card-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(143,53,67,.18);font-size:12px;color:#5c665d;position:relative;flex-wrap:wrap}
-.gift-card-sig{font-family:'Playfair Display','Noto Sans Thai',serif;font-style:italic;font-size:20px;color:var(--wine)}
+.gift-card-sig{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--wine)}
 .no-pressure{font-size:12px;color:#cfd8cc;margin-top:18px}
 footer{background:#0c1c18;color:#d8d7c9;text-align:center;padding:35px 15px;font-size:11px;line-height:2}footer strong{font:italic 20px 'Playfair Display',serif;color:#e4c98d}
 .modal{position:fixed;inset:0;background:#0a1412d6;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;background:var(--paper);color:var(--ink);padding:35px;border-radius:12px;text-align:center;position:relative}.modalbox h3{font:italic 28px 'Playfair Display',serif;color:var(--pine);margin:12px 0 8px}.modalbox p{font-size:13px;line-height:2;color:#5e675e}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
@@ -169,7 +169,6 @@ section{scroll-margin-top:68px;}
     <a href="#surprise">Surprise</a>
   </div>
   <div class="nav-controls">
-    <button class="pill-btn" id="langBtn" type="button">TH</button>
     <button class="pill-btn" id="musicBtn" type="button">♫ Music: Off</button>
   </div>
 </nav>
@@ -185,7 +184,7 @@ section{scroll-margin-top:68px;}
       <circle cx="48" cy="72" r="3" fill="#e4c98d" stroke="none"/>
       <circle cx="72" cy="84" r="3" fill="#fff8eb" stroke="none"/>
     </svg>
-    <p data-i18n-html="hero_sub">Some moments are small, some are unforgettable.<br>Here is a little place made just for you.</p>
+    <p>Some moments are small, some are unforgettable.<br>Here is a little place made just for you.</p>
     <button class="btn" type="button" onclick="document.querySelector('#winter').scrollIntoView()">Open your little world ✦</button>
   </div>
   <div class="scrollhint">SCROLL TO EXPLORE · ↓</div>
@@ -195,7 +194,7 @@ section{scroll-margin-top:68px;}
   <div class="section-head">
     <div class="eyebrow">A quiet winter night</div>
     <h2>A Little Winter World</h2>
-    <p data-i18n="winter_desc">On cold evenings, I hope there is always a soft light keeping your world warm.</p>
+    <p>On cold evenings, I hope there is always a soft light keeping your world warm.</p>
   </div>
   <div class="snowglobe-wrap">
     <div class="snowglobe">
@@ -264,14 +263,14 @@ section{scroll-margin-top:68px;}
       <div class="globe-plaque">Winter · 2026</div>
     </div>
   </div>
-  <p data-i18n-html="winter_note">Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.</p>
+  <p>Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.</p>
 </section>
 
 <section class="memories" id="memories">
   <div class="section-head">
     <div class="eyebrow">The little things we keep</div>
     <h2>Our Little Moments</h2>
-    <p data-i18n-html="mem_desc">Tap any card to read the note behind it.</p>
+    <p>Tap any card to read the note behind it.</p>
   </div>
   <div class="timeline" id="timeline"></div>
 </section>
@@ -280,7 +279,7 @@ section{scroll-margin-top:68px;}
   <div class="section-head">
     <div class="eyebrow">Hung up to keep</div>
     <h2>Little Snapshots</h2>
-    <p data-i18n="snap_desc">A few extra frames clipped on a string—just little moments worth keeping around.</p>
+    <p>A few extra frames clipped on a string—just little moments worth keeping around.</p>
   </div>
   <div class="string-stage">
     <div class="string-line"></div>
@@ -294,14 +293,13 @@ section{scroll-margin-top:68px;}
     <h2>A Letter for You</h2>
   </div>
   <div class="letter-card">
-    <h2>Dear Panda,</h2>
-    <p data-i18n="letter_p1">Merry Christmas.</p>
-    <p data-i18n="letter_p2">I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.</p>
-    <p data-i18n="letter_p3">Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.</p>
-    <p data-i18n="letter_p4">Please keep taking good care of yourself—eat well, get real rest, do not push yourself too hard, and stay surrounded by people who are kind to you.</p>
-    <p data-i18n="letter_p5">I do not need to rush or predict what comes next. I am simply grateful to know you, and whenever I see you happy, I feel genuinely glad for you.</p>
-    <p data-i18n="letter_p6">Wishing you steady peace, small joys, and days that treat you gently in the year ahead.</p>
-    <div class="sign" data-i18n="letter_sign">With warmth, Palm ♡</div>
+    <h2>Merry Christmas!</h2>
+    <p>I don’t know if you’ll like this, but I just wanted to make something for you na eiei.</p>
+    <p>Thank you for everything. Ever since I got to know you, a lot of things have changed for me, and I’ve been really happy.</p>
+    <p>I love seeing you smile, so I hope you get to smile a lot. Don’t stress yourself out too much, okay?</p>
+    <p>I wish you all the happiness in the world, not just during the holidays, but every single day. I hope you stay healthy, meet lots of good people, and have little things that make you smile every day.</p>
+    <p>From now on, I hope things go your way, your wishes come true, and nothing but good things find their way to you.</p>
+    <div class="sign">With love,<br>Palm ♡</div>
   </div>
 </section>
 
@@ -309,7 +307,7 @@ section{scroll-margin-top:68px;}
   <div class="section-head">
     <div class="eyebrow">One last little thing</div>
     <h2>A Special Surprise</h2>
-    <p data-i18n="gift_desc">Tap the gift box to open a small Christmas card you can keep.</p>
+    <p>Tap the gift box to open a small Christmas card you can keep.</p>
   </div>
   <button class="giftbox" type="button" aria-label="Open Christmas gift card" aria-expanded="false" onclick="toggleGiftCard(this)">
     <svg id="giftIcon" viewBox="0 0 96 96" width="84" height="84" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -326,20 +324,20 @@ section{scroll-margin-top:68px;}
       <h3 class="gift-card-title">For Panda</h3>
       <div class="gift-card-sub">Your Choice · No Strings Attached</div>
       <div class="gift-card-divider"></div>
-      <p class="gift-card-copy" data-i18n="card_copy">“I want to give you something that makes you happy. You get to choose.”</p>
-      <p class="gift-card-note" data-i18n="card_note">Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.</p>
+      <p class="gift-card-copy">“I want to give you something that makes you happy. You get to choose.”</p>
+      <p class="gift-card-note">Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.</p>
       <div class="gift-card-meta">
-        <span data-i18n="card_valid">Valid: Whenever you feel like it · December 2026</span>
-        <span class="gift-card-sig" data-i18n="card_sig">With care, Palm ♡</span>
+        <span>Valid: Whenever you feel like it · December 2026</span>
+        <span class="gift-card-sig">With care, Palm ♡</span>
       </div>
     </div>
-    <div class="no-pressure" data-i18n="no_pressure">No need to reply right away—just keep this if you like it.</div>
+    <div class="no-pressure">No need to reply right away—just keep this if you like it.</div>
   </div>
 </section>
 
 <footer>
   <strong>A Little Christmas for Panda</strong><br>
-  <span data-i18n="footer_sub">Made with warmth, care, and a little bit of magic.</span><br>
+  <span>Made with warmth, care, and a little bit of magic.</span><br>
   <span>December 2026 · From Palm ♡</span>
 </footer>
 
@@ -349,112 +347,57 @@ section{scroll-margin-top:68px;}
     <div style="color:#b28c50">✦ A LITTLE MEMORY ✦</div>
     <h3 id="modalTitle"></h3>
     <p id="modalText"></p>
-    <button class="btn" type="button" onclick="closeMemory()" data-i18n="modal_btn">Keep this moment</button>
+    <button class="btn" type="button" onclick="closeMemory()">Keep this moment</button>
   </div>
 </div>
 
 <script>
-const I18N = {
-  en: {
-    lang_btn: 'TH',
-    hero_sub: 'Some moments are small, some are unforgettable.<br>Here is a little place made just for you.',
-    winter_desc: 'On cold evenings, I hope there is always a soft light keeping your world warm.',
-    winter_note: 'Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.',
-    mem_desc: 'Tap any card to read the note behind it.',
-    snap_desc: 'A few extra frames clipped on a string—just little moments worth keeping around.',
-    letter_p1: 'Merry Christmas.',
-    letter_p2: 'I do not know how much this small corner of the internet will brighten your day, but if it brings even a quiet smile, that is more than enough.',
-    letter_p3: 'Thank you for being part of so many good memories. Even the simplest conversations and everyday check-ins have meant a lot to me.',
-    letter_p4: 'Please keep taking good care of yourself—eat well, get real rest, do not push yourself too hard, and stay surrounded by people who are kind to you.',
-    letter_p5: 'I do not need to rush or predict what comes next. I am simply grateful to know you, and whenever I see you happy, I feel genuinely glad for you.',
-    letter_p6: 'Wishing you steady peace, small joys, and days that treat you gently in the year ahead.',
-    letter_sign: 'With warmth, Palm ♡',
-    gift_desc: 'Tap the gift box to open a small Christmas card you can keep.',
-    card_copy: '“I want to give you something that makes you happy. You get to choose.”',
-    card_note: 'Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.',
-    card_valid: 'Valid: Whenever you feel like it · December 2026',
-    card_sig: 'With care, Palm ♡',
-    no_pressure: 'No need to reply right away—just keep this if you like it.',
-    footer_sub: 'Made with warmth, care, and a little bit of magic.',
-    modal_btn: 'Keep this moment',
-    music_on: '♫ Music: On',
-    music_off: '♫ Music: Off'
-  },
-  th: {
-    lang_btn: 'EN',
-    hero_sub: 'บางเรื่องเล็กน้อย แต่บางโมเมนต์ก็จำได้ไม่ลืม<br>พื้นที่เล็ก ๆ หน้านี้ทำไว้ให้แพนด้าโดยเฉพาะ',
-    winter_desc: 'ในคืนที่อากาศเย็น ขอให้มีแสงนุ่ม ๆ คอยทำให้โลกของแพนด้าอุ่นอยู่เสมอ',
-    winter_note: 'หายใจช้า ๆ แล้วปล่อยให้หิมะโปรยลงมาสักพักนะ<br>ขอให้คืนนี้เบาและสบายใจสำหรับแพนด้า',
-    mem_desc: 'แตะที่การ์ดเพื่ออ่านโน้ตข้างในได้เลย',
-    snap_desc: 'อีกไม่กี่เฟรมที่อยากหนีบเก็บไว้ เป็นความทรงจำน่ารัก ๆ ที่นึกถึงทีไรก็ยิ้ม',
-    letter_p1: 'สุขสันต์วันคริสต์มาสนะ',
-    letter_p2: 'ไม่รู้ว่ามุมเล็ก ๆ บนหน้าเว็บนี้จะทำให้วันของแพนด้าสว่างขึ้นได้แค่ไหน แต่แค่ทำให้ยิ้มได้เบา ๆ สักครั้งก็เกินพอแล้ว',
-    letter_p3: 'ขอบคุณที่เป็นส่วนหนึ่งของความทรงจำดี ๆ หลายอย่าง แค่การคุยธรรมดาหรือทักทายกันในแต่ละวันก็มีความหมายมากแล้ว',
-    letter_p4: 'ดูแลตัวเองดี ๆ ด้วยนะ กินให้อิ่ม พักผ่อนให้พอ อย่าฝืนตัวเองมากเกินไป และขอให้รายล้อมไปด้วยคนใจดี',
-    letter_p5: 'ไม่ต้องรีบหรือคาดเดาอะไรล่วงหน้า แค่ดีใจที่ได้รู้จัก และเวลาเห็นแพนด้ามีความสุขก็พลอยดีใจตามไปด้วยจริง ๆ',
-    letter_p6: 'ขอให้ปีต่อจากนี้มีความสงบ ความสุขเล็ก ๆ และวันที่อ่อนโยนกับแพนด้าเสมอ',
-    letter_sign: 'ด้วยความอบอุ่น, ปาล์ม ♡',
-    gift_desc: 'แตะที่กล่องของขวัญเพื่อเปิดการ์ดคริสต์มาสเก็บไว้',
-    card_copy: '“อยากให้อะไรที่ทำให้แพนด้ามีความสุข แพนด้าเป็นคนเลือกเองนะ”',
-    card_note: 'จะเป็นของอร่อย หนังสือ ค่ำคืนสบาย ๆ หรือของที่เล็งไว้นานแล้ว เลือกสิ่งที่ใช่สำหรับแพนด้าได้เลย ตอนไหนก็ได้ที่อยากได้',
-    card_valid: 'ใช้ได้: ตอนไหนที่อยากใช้ · ธันวาคม 2026',
-    card_sig: 'ด้วยความห่วงใย, ปาล์ม ♡',
-    no_pressure: 'ไม่ต้องรีบตอบกลับทันทีนะ เก็บไว้ดูเล่นได้เลยถ้าชอบ',
-    footer_sub: 'ทำด้วยความอบอุ่น ความตั้งใจ และความมหัศจรรย์เล็ก ๆ',
-    modal_btn: 'เก็บโมเมนต์นี้ไว้',
-    music_on: '♫ เพลง: เปิด',
-    music_off: '♫ เพลง: ปิด'
-  }
-};
-
 const MOMENTS = [
   {
     type: 'single', src: 'images/moment1.jpg', alt: 'Just Dinner, Just Us', icon: 'meal',
     title: 'Just Dinner, Just Us',
-    note: { en: 'The very first time we went out to eat, just the two of us. Not a date, nothing too serious—just a simple meal that felt surprisingly comfortable and easy.', th: 'ครั้งแรกที่ออกไปกินข้าวด้วยกันแค่สองคน ไม่ได้นับเป็นเดท ไม่ได้จริงจังอะไร แค่เป็นมื้อเรียบ ๆ ที่สบายใจกว่าที่คิด' }
+    note: 'The very first time we went out to eat, just the two of us. Not a date, nothing too serious—just a simple meal that felt surprisingly comfortable and easy.'
   },
   {
     type: 'pair', srcs: ['images/moment2a.jpg', 'images/moment2b.jpg'], alts: ['Clinic Visit', 'Sushiro'],
     title: 'Clinic Visit, Then Sushi',
-    note: { en: 'Your back was hurting, so we went to see the doctor first—and afterward, a quiet Sushiro stop felt like the best small comfort.', th: 'ตอนนั้นแพนด้าปวดหลังเลยไปหาหมอก่อน แล้วแวะซูชิโระต่อ เป็นความสบายใจเล็ก ๆ ที่ดีมาก' }
+    note: 'Your back was hurting, so we went to see the doctor first—and afterward, a quiet Sushiro stop felt like the best small comfort.'
   },
   {
     type: 'pair', srcs: ['images/moment3a.jpg', 'images/moment3b.jpg'], alts: ['The Phone Thief 1', 'The Phone Thief 2'],
     title: 'The Phone Thief',
-    note: { en: 'Someone quietly borrowed my phone and left behind these two frames. Still one of my favorite surprises in my gallery.', th: 'มีคนแอบเอาโทรศัพท์ไปถ่ายทิ้งไว้สองรูปนี้ ยังเป็นหนึ่งในเซอร์ไพรส์ที่ชอบที่สุดในเครื่อง' }
+    note: 'Someone quietly borrowed my phone and left behind these two frames. Still one of my favorite surprises in my gallery.'
   },
   {
     type: 'pair', srcs: ['images/moment4a.jpg', 'images/moment4b.jpg'], alts: ['First Visit', 'Second Visit'],
     title: 'First Repeat Spot',
-    note: { en: 'The very first restaurant we came back to a second time. Good ramen, cold soba, and seeing you genuinely enjoy it made the return trip even better.', th: 'ร้านแรกที่กลับมากินซ้ำรอบสอง ราเมง โซบะเย็น แล้วเห็นแพนด้าเอ็นจอยยิ่งทำให้มื้อนั้นดีขึ้นไปอีก' }
+    note: 'The very first restaurant we came back to a second time. Good ramen, cold soba, and seeing you genuinely enjoy it made the return trip even better.'
   },
   {
     type: 'single', src: 'images/moment5.jpg', alt: 'Framed in Daylight', icon: 'sun',
     title: 'Framed in Daylight',
-    note: { en: 'Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.', th: 'แสงนุ่ม ๆ ผ่านกระจก จังหวะพักใจกลางวัน และรอยยิ้มที่ติดอยู่ในภาพ' }
+    note: 'Soft daylight by the glass, a quiet pause in the middle of the day, and your smile caught right inside the frame.'
   },
   {
     type: 'single', src: 'images/moment6.png', alt: 'You Asked for a Photo', icon: 'camera', pos: '50% 91%',
     title: 'You Asked for a Photo',
-    note: { en: 'I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.', th: 'ตอนนั้นแค่อยากเจอเฉย ๆ ไม่คิดว่าจะชวนถ่ายโฟโต้บูธ พอได้รูปติดมือกลับมาคือดีใจมากจริง ๆ' }
+    note: 'I only came by hoping to see you, never expecting you to ask for a photobooth trip. Leaving with these strips made me happier than you knew.'
   },
   {
     type: 'single', src: 'images/moment7.jpg', alt: 'A Gift From You', icon: 'gift',
     title: 'A Gift From You',
-    note: { en: 'Out of all the little things, this gift you gave me is still something I truly treasure. Thank you for thinking of me.', th: 'ในบรรดาเรื่องเล็ก ๆ ทั้งหมด ของที่แพนด้าให้มายังเป็นสิ่งที่ชอบมากเสมอ ขอบคุณที่นึกถึงกันนะ' }
+    note: 'Out of all the little things, this gift you gave me is still something I truly treasure. Thank you for thinking of me.'
   }
 ];
 
 const SNAPSHOTS = [
-  { src: 'images/images1.jpg', alt: 'Snapshot 01', title: 'Snapshot 01', note: { en: 'A small moment worth pinning up and smiling back at.', th: 'โมเมนต์เล็ก ๆ ที่หนีบไว้ดูแล้วก็ยิ้มตาม' } },
-  { src: 'images/images2.jpg', alt: 'Snapshot 02', title: 'Snapshot 02', note: { en: 'Another quiet piece of our everyday memories.', th: 'อีกชิ้นส่วนเงียบ ๆ ของความทรงจำในแต่ละวัน' } },
-  { src: 'images/images3.jpg', alt: 'Twin Mood', title: 'Twin Mood', note: { en: 'Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.', th: 'คู่กับน้องแมวทำหน้าย่นเหมือนกันเป๊ะ ยังเป็นรูปที่ขำและเอ็นดูไม่เปลี่ยน' } },
-  { src: 'images/images4.jpg', alt: 'Snapshot 04', title: 'Snapshot 04', note: { en: 'Just a frame that made me smile when I saw it again.', th: 'เฟรมที่กลับมาเปิดดูทีไรก็ยังยิ้มได้' } },
-  { src: 'images/images5.jpg', alt: 'Snapshot 05', title: 'Snapshot 05', note: { en: 'One more memory clipped onto the string.', th: 'อีกหนึ่งความทรงจำที่หนีบไว้บนเชือกเส้นนี้' } },
-  { src: 'images/images6.jpg', alt: 'Snapshot 06', title: 'Snapshot 06', note: { en: 'Ending this little line with another gentle smile.', th: 'ปิดท้ายแถวนี้ด้วยรอยยิ้มสบาย ๆ อีกหนึ่งรูป' } }
+  { src: 'images/images1.jpg', alt: 'Snapshot 01', title: 'Snapshot 01', note: 'A small moment worth pinning up and smiling back at.' },
+  { src: 'images/images2.jpg', alt: 'Snapshot 02', title: 'Snapshot 02', note: 'Another quiet piece of our everyday memories.' },
+  { src: 'images/images3.jpg', alt: 'Twin Mood', title: 'Twin Mood', note: 'Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.' },
+  { src: 'images/images4.jpg', alt: 'Snapshot 04', title: 'Snapshot 04', note: 'Just a frame that made me smile when I saw it again.' },
+  { src: 'images/images5.jpg', alt: 'Snapshot 05', title: 'Snapshot 05', note: 'One more memory clipped onto the string.' },
+  { src: 'images/images6.jpg', alt: 'Snapshot 06', title: 'Snapshot 06', note: 'Ending this little line with another gentle smile.' }
 ];
-
-let lang = 'en';
 
 function iconSvg(kind) {
   if (kind === 'camera') return '<svg class="fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/></svg>';
@@ -474,7 +417,7 @@ function renderDynamicSections() {
         </div>`
       : `<div class="photo"><div>${iconSvg(m.icon)}${m.src}</div><img src="${m.src}" alt="${m.alt}"${posStyle} loading="lazy" decoding="async" onerror="this.style.display='none'"></div>`;
     const t = m.title.replace(/'/g, "\\'");
-    const n = m.note[lang].replace(/'/g, "\\'");
+    const n = m.note.replace(/'/g, "\\'");
     return `<article class="memory">
       <div class="polaroid" onclick="openMemory('${t}','${n}')">
         ${media}
@@ -486,34 +429,12 @@ function renderDynamicSections() {
   const sr = document.getElementById('stringRow');
   sr.innerHTML = SNAPSHOTS.map((s) => {
     const t = s.title.replace(/'/g, "\\'");
-    const n = s.note[lang].replace(/'/g, "\\'");
+    const n = s.note.replace(/'/g, "\\'");
     return `<div class="hanging-polaroid" onclick="openMemory('${t}','${n}')">
       <div class="hanging-photo"><div>${s.src.replace('images/','')}</div><img src="${s.src}" alt="${s.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
     </div>`;
   }).join('');
 }
-
-function applyLang() {
-  const dict = I18N[lang];
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const k = el.getAttribute('data-i18n');
-    if (dict[k] !== undefined) el.textContent = dict[k];
-  });
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-    const k = el.getAttribute('data-i18n-html');
-    if (dict[k] !== undefined) el.innerHTML = dict[k];
-  });
-  document.getElementById('langBtn').textContent = dict.lang_btn;
-  const b = document.getElementById('musicBtn');
-  b.textContent = playing ? dict.music_on : dict.music_off;
-  renderDynamicSections();
-}
-
-document.getElementById('langBtn').addEventListener('click', () => {
-  lang = lang === 'en' ? 'th' : 'en';
-  applyLang();
-});
 
 function openMemory(title, text) {
   document.getElementById('modalTitle').textContent = title;
@@ -577,7 +498,8 @@ resize();
 requestAnimationFrame(draw);
 renderDynamicSections();
 
-// Music-box Christmas chime (We Wish You a Merry Christmas)
+// Music-box Christmas chime (slower, gentler tempo)
+const BEAT_MS = 620;
 const XMAS_BOX = [
   [392.00, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
   [440.00, 1], [440.00, 1], [587.33, 1], [587.33, 0.5], [659.25, 0.5], [587.33, 0.5], [523.25, 0.5],
@@ -589,7 +511,7 @@ let audioCtx = null, playing = false, noteTimer = null, step = 0;
 function playMusicBoxNote(freq, beats) {
   if (!audioCtx || !playing) return;
   const now = audioCtx.currentTime;
-  const dur = beats * 0.42;
+  const dur = beats * (BEAT_MS / 1000);
 
   const fund = audioCtx.createOscillator();
   const over = audioCtx.createOscillator();
@@ -603,12 +525,12 @@ function playMusicBoxNote(freq, beats) {
   over.frequency.setValueAtTime(freq * 2, now);
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(dur * 1.45, 0.55));
+  gain.gain.linearRampToValueAtTime(0.045, now + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(dur * 1.55, 0.8));
 
   overGain.gain.setValueAtTime(0.0001, now);
-  overGain.gain.linearRampToValueAtTime(0.012, now + 0.01);
-  overGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+  overGain.gain.linearRampToValueAtTime(0.011, now + 0.012);
+  overGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
 
   fund.connect(gain);
   over.connect(overGain);
@@ -617,8 +539,8 @@ function playMusicBoxNote(freq, beats) {
 
   fund.start(now);
   over.start(now);
-  fund.stop(now + Math.max(dur * 1.5, 0.6));
-  over.stop(now + 0.28);
+  fund.stop(now + Math.max(dur * 1.6, 0.85));
+  over.stop(now + 0.38);
 }
 
 function scheduleMusicBox() {
@@ -626,23 +548,22 @@ function scheduleMusicBox() {
   const [freq, beats] = XMAS_BOX[step % XMAS_BOX.length];
   playMusicBoxNote(freq, beats);
   step += 1;
-  noteTimer = setTimeout(scheduleMusicBox, beats * 420);
+  noteTimer = setTimeout(scheduleMusicBox, beats * BEAT_MS);
 }
 
 document.getElementById('musicBtn').addEventListener('click', () => {
   const b = document.getElementById('musicBtn');
-  const dict = I18N[lang];
   if (!playing) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     playing = true;
     step = 0;
-    b.textContent = dict.music_on;
+    b.textContent = '♫ Music: On';
     scheduleMusicBox();
   } else {
     playing = false;
     clearTimeout(noteTimer);
     if (audioCtx) { audioCtx.close(); audioCtx = null; }
-    b.textContent = dict.music_off;
+    b.textContent = '♫ Music: Off';
   }
 });
 </script>
