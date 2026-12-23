@@ -34,30 +34,38 @@ section{padding:100px 7vw;position:relative}
 .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 h1,h2,.serif{font-family:'Playfair Display',serif;font-weight:500}
 h1{font-size:clamp(46px,8vw,92px);line-height:1.05;margin:18px 0 8px}h1 em{color:#e4c98d;font-weight:500;font-style:italic}
-.hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 28px;max-width:520px}
-.btn{border:0;border-radius:30px;background:var(--gold);color:#20362c;padding:13px 23px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:.25s;box-shadow:0 8px 24px #0003}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
+.hero p{color:#e4e7d9;font-size:14px;line-height:2;margin:15px auto 26px;max-width:540px}
+.btn{border:0;border-radius:30px;background:var(--gold);color:#20362c;padding:13px 24px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:transform .25s ease,background .25s ease;box-shadow:0 8px 24px #0003;display:inline-flex;align-items:center;gap:8px}.btn:hover{transform:translateY(-3px);background:#ecd9a9}
 .hero-art{width:clamp(92px,13vw,138px);height:clamp(92px,13vw,138px);margin:8px auto;color:var(--gold);filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
-.scrollhint{position:absolute;bottom:25px;font-size:10px;letter-spacing:.2em;color:#d6d2c3;opacity:.7}
 .section-head{text-align:center;max-width:650px;margin:0 auto 48px}
 .section-head .eyebrow{color:var(--gold)}
 h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .section-head p{color:var(--muted);font-size:13px;line-height:1.9}
 
 .winter{background:linear-gradient(180deg,#122924 0%,#1d3439 60%,#16272c 100%);text-align:center;overflow:hidden}
-.snowglobe-wrap{width:min(310px,76vw);margin:26px auto 22px;position:relative;display:flex;flex-direction:column;align-items:center}
-.snowglobe{width:100%;aspect-ratio:1;border-radius:50%;border:7px solid rgba(255,250,240,.85);background:radial-gradient(circle at 32% 24%,#436773 0%,#223f49 48%,#13252d 100%);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 0 36px rgba(255,250,240,.22);display:grid;place-items:center;position:relative;overflow:hidden}
+.snowglobe-wrap{width:min(380px,86vw);margin:20px auto 12px;position:relative;display:flex;flex-direction:column;align-items:center}
+.snowglobe{width:100%;aspect-ratio:1;border:0;padding:0;background:radial-gradient(circle at 32% 24%,#436773 0%,#223f49 48%,#13252d 100%);border-radius:50%;border:8px solid rgba(255,250,240,.88);box-shadow:0 24px 55px rgba(0,0,0,.48),inset 0 0 42px rgba(255,250,240,.24);display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;transition:transform .35s ease}
+.snowglobe:hover{transform:scale(1.02)}
 .snowglobe:before{content:"";position:absolute;top:9%;left:14%;width:30%;height:14%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));transform:rotate(-28deg);pointer-events:none;z-index:4}
 .globe-scene{position:relative;z-index:2;width:100%;height:100%;display:block}
-.globe-base{width:70%;height:40px;margin-top:-12px;border-radius:8px 8px 18px 18px;background:linear-gradient(180deg,#6e4e35 0%,#4b3322 55%,#332116 100%);box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,235,205,.25);position:relative;z-index:3;display:grid;place-items:center;border:1px solid rgba(215,185,120,.35)}
+.globe-base{width:70%;height:44px;margin-top:-13px;border-radius:8px 8px 18px 18px;background:linear-gradient(180deg,#6e4e35 0%,#4b3322 55%,#332116 100%);box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,235,205,.25);position:relative;z-index:3;display:grid;place-items:center;border:1px solid rgba(215,185,120,.35)}
 .globe-plaque{background:linear-gradient(180deg,#e4c98d,#b6914b);color:#2c1d11;font-family:'Playfair Display',serif;font-style:italic;font-size:11px;letter-spacing:.08em;padding:3px 16px;border-radius:4px;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
-.winter p{max-width:550px;margin:0 auto;color:#cfd9d4;font-size:13px;line-height:2}
+.globe-hint{margin-top:14px;font-size:11px;letter-spacing:.12em;color:#cfd9d4;opacity:.8}
 
-.globe-flake{animation:globeFall linear infinite}
+.globe-flake{animation:globeFall linear infinite;transform-box:fill-box}
+.snowglobe.flurry .globe-flake{animation-duration:1.55s !important}
+.snowglobe.flurry .globe-scene{animation:globeShake .55s ease-in-out}
+@keyframes globeShake{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-3deg)}
+  55%{transform:rotate(2.8deg)}
+  80%{transform:rotate(-1.2deg)}
+}
 @keyframes globeFall{
-  0%{transform:translateY(-12px);opacity:0}
-  15%{opacity:.9}
+  0%{transform:translateY(-14px);opacity:0}
+  15%{opacity:.95}
   85%{opacity:.85}
-  100%{transform:translateY(145px);opacity:0}
+  100%{transform:translateY(165px);opacity:0}
 }
 .smoke{animation:smokeRise 4s ease-in-out infinite}
 @keyframes smokeRise{
@@ -87,7 +95,7 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .string-stage{position:relative;max-width:1100px;margin:10px auto 0;padding:34px 10px 10px}
 .string-line{position:absolute;left:0;right:0;top:24px;height:28px;border-top:2px solid #c9ab72;border-radius:50%/100% 100% 0 0;opacity:.85;pointer-events:none}
 .string-row{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:start;position:relative}
-.hanging-polaroid{background:var(--paper);padding:8px 8px 18px;box-shadow:0 10px 22px rgba(0,0,0,.28);position:relative;transform-origin:top center;transition:transform .25s ease;cursor:pointer}
+.hanging-polaroid{background:var(--paper);padding:8px 8px 18px;box-shadow:0 10px 22px rgba(0,0,0,.28);position:relative;transform-origin:top center;transition:transform .25s ease}
 .hanging-polaroid:before{content:"";position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:12px;height:22px;background:linear-gradient(180deg,#e0c48a,#a88248);border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.3);z-index:2}
 .hanging-polaroid:after{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:8px;height:2px;background:#6d5128;z-index:3}
 .hanging-polaroid:nth-child(1){transform:rotate(-3deg);margin-top:4px}
@@ -103,7 +111,7 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .letter{background:linear-gradient(180deg,#22313a 0%,#1a2c29 100%)}
 .letter-card{max-width:700px;margin:auto;background:#fffaf0;padding:clamp(28px,6vw,65px);box-shadow:0 20px 45px rgba(0,0,0,.32);position:relative;color:var(--ink)}
 .letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #e6d8b9;pointer-events:none}
-.letter-card h2{text-align:center;font-style:italic;font-size:38px;color:var(--pine);margin-bottom:24px}
+.letter-card h2{text-align:left;font-style:italic;font-size:38px;color:var(--pine);margin-bottom:20px}
 .letter-card p{font-size:14px;line-height:2.15;color:#565f56;position:relative}
 .sign{font:italic 24px 'Playfair Display',serif;color:var(--wine);text-align:right;margin-top:30px;line-height:1.4}
 
@@ -112,14 +120,12 @@ h2{font-size:clamp(34px,5vw,54px);margin:10px 0;color:#fff7e9}
 .gift-card{position:relative;background:linear-gradient(160deg,#fffaf0 0%,#f5ebd6 100%);color:var(--ink);border-radius:18px;padding:clamp(28px,5vw,44px);border:1px solid rgba(215,185,120,.75);box-shadow:0 24px 60px rgba(0,0,0,.38);text-align:center}
 .gift-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(215,185,120,.55);border-radius:12px;pointer-events:none}
 .gift-card-ornament{color:var(--wine);letter-spacing:.26em;font-size:11px;text-transform:uppercase;position:relative}
-.gift-card-title{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 6px;position:relative}
-.gift-card-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c6d33;margin-bottom:20px;position:relative}
+.gift-card-title{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(28px,4.5vw,38px);color:var(--pine);margin:10px 0 18px;position:relative}
 .gift-card-divider{width:76px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;position:relative}
-.gift-card-copy{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,24px);line-height:1.65;color:#2c4038;max-width:490px;margin:0 auto 14px;position:relative}
+.gift-card-copy{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.8vw,23px);line-height:1.65;color:#2c4038;max-width:500px;margin:0 auto 14px;position:relative}
 .gift-card-note{font-size:13px;line-height:1.85;color:#626b62;max-width:470px;margin:0 auto 22px;position:relative}
 .gift-card-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(143,53,67,.18);font-size:12px;color:#5c665d;position:relative;flex-wrap:wrap}
 .gift-card-sig{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--wine)}
-.no-pressure{font-size:12px;color:#cfd8cc;margin-top:18px}
 footer{background:#0c1c18;color:#d8d7c9;text-align:center;padding:35px 15px;font-size:11px;line-height:2}footer strong{font:italic 20px 'Playfair Display',serif;color:#e4c98d}
 .modal{position:fixed;inset:0;background:#0a1412d6;z-index:40;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:520px;width:100%;background:var(--paper);color:var(--ink);padding:35px;border-radius:12px;text-align:center;position:relative}.modalbox h3{font:italic 28px 'Playfair Display',serif;color:var(--pine);margin:12px 0 8px}.modalbox p{font-size:13px;line-height:2;color:#5e675e}.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
 @keyframes float{50%{transform:translateY(-10px)}}@keyframes twinkle{to{opacity:.15;transform:scale(.7)}}@keyframes reveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
@@ -132,7 +138,7 @@ footer{background:#0c1c18;color:#d8d7c9;text-align:center;padding:35px 15px;font
 
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;}
 body{min-width:320px;touch-action:pan-y;}
-button,.polaroid,.giftbox,.hanging-polaroid{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+button,.polaroid,.giftbox{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 button{min-height:44px;}
 nav{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right));min-height:64px;}
 section{scroll-margin-top:68px;}
@@ -153,7 +159,7 @@ section{scroll-margin-top:68px;}
   .hanging-polaroid{padding:6px 6px 14px}
   .gift-card-meta{flex-direction:column;text-align:center}
 }
-@media(hover:none){.btn:hover,.polaroid:hover,.memory:nth-child(even) .polaroid:hover,.giftbox:hover,.hanging-polaroid:hover{transform:none}}
+@media(hover:none){.btn:hover,.polaroid:hover,.memory:nth-child(even) .polaroid:hover,.giftbox:hover,.hanging-polaroid:hover,.snowglobe:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -163,10 +169,10 @@ section{scroll-margin-top:68px;}
   <div class="brand">✦ A Little Christmas</div>
   <div class="navlinks">
     <a href="#winter">Winter</a>
-    <a href="#memories">Our Moments</a>
+    <a href="#memories">With You</a>
     <a href="#snapshots">Snapshots</a>
     <a href="#letter">A Letter</a>
-    <a href="#surprise">Surprise</a>
+    <a href="#surprise">Gift</a>
   </div>
   <div class="nav-controls">
     <button class="pill-btn" id="musicBtn" type="button">♫ Music: Off</button>
@@ -175,7 +181,6 @@ section{scroll-margin-top:68px;}
 
 <section class="hero" id="home">
   <div>
-    <div class="eyebrow">December · A little gift made with care</div>
     <h1>A Little Christmas<br><em>for Panda</em></h1>
     <svg class="hero-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
       <path d="M60 12L36 46h12L28 74h16L22 98h76L76 74h16L72 46h12L60 12z" fill="rgba(215,185,120,0.16)"/>
@@ -184,10 +189,12 @@ section{scroll-margin-top:68px;}
       <circle cx="48" cy="72" r="3" fill="#e4c98d" stroke="none"/>
       <circle cx="72" cy="84" r="3" fill="#fff8eb" stroke="none"/>
     </svg>
-    <p>Some moments are small, some are unforgettable.<br>Here is a little place made just for you.</p>
-    <button class="btn" type="button" onclick="document.querySelector('#winter').scrollIntoView()">Open your little world ✦</button>
+    <p>Merry Christmas Peeyada Kliengklao,<br>is a little place made just for you.</p>
+    <button class="btn" type="button" onclick="document.querySelector('#winter').scrollIntoView()">
+      <span>Step inside</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
-  <div class="scrollhint">SCROLL TO EXPLORE · ↓</div>
 </section>
 
 <section class="winter" id="winter">
@@ -197,7 +204,7 @@ section{scroll-margin-top:68px;}
     <p>On cold evenings, I hope there is always a soft light keeping your world warm.</p>
   </div>
   <div class="snowglobe-wrap">
-    <div class="snowglobe">
+    <button class="snowglobe" id="snowglobeBtn" type="button" aria-label="Shake the snowglobe">
       <svg class="globe-scene" viewBox="0 0 240 240" aria-hidden="true">
         <defs>
           <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
@@ -251,35 +258,35 @@ section{scroll-margin-top:68px;}
         <circle cx="145" cy="140" r="12" fill="#ffd98a" opacity="0.32"/>
         <circle cx="145" cy="140" r="3.6" fill="#fff1bd"/>
 
-        <circle class="globe-flake" cx="55" cy="20" r="2" fill="#fff" style="animation-duration:5.5s;animation-delay:0s"/>
-        <circle class="globe-flake" cx="88" cy="10" r="1.5" fill="#fff" style="animation-duration:6.5s;animation-delay:1.2s"/>
-        <circle class="globe-flake" cx="122" cy="18" r="2.1" fill="#fff" style="animation-duration:5.8s;animation-delay:2.1s"/>
-        <circle class="globe-flake" cx="158" cy="14" r="1.7" fill="#fff" style="animation-duration:6.2s;animation-delay:0.8s"/>
-        <circle class="globe-flake" cx="185" cy="24" r="2" fill="#fff" style="animation-duration:5.2s;animation-delay:2.9s"/>
-        <circle class="globe-flake" cx="72" cy="26" r="1.4" fill="#fff" style="animation-duration:7s;animation-delay:3.4s"/>
+        <circle class="globe-flake" cx="46" cy="24" r="2.1" fill="#fff" style="animation-duration:5.5s;animation-delay:0s"/>
+        <circle class="globe-flake" cx="76" cy="12" r="1.5" fill="#fff" style="animation-duration:6.5s;animation-delay:1.2s"/>
+        <circle class="globe-flake" cx="104" cy="28" r="2.2" fill="#fff" style="animation-duration:5.8s;animation-delay:2.1s"/>
+        <circle class="globe-flake" cx="136" cy="16" r="1.8" fill="#fff" style="animation-duration:6.2s;animation-delay:0.8s"/>
+        <circle class="globe-flake" cx="164" cy="26" r="2.3" fill="#fff" style="animation-duration:5.2s;animation-delay:2.9s"/>
+        <circle class="globe-flake" cx="192" cy="18" r="1.6" fill="#fff" style="animation-duration:6.8s;animation-delay:1.7s"/>
+        <circle class="globe-flake" cx="62" cy="44" r="1.4" fill="#fff" style="animation-duration:7s;animation-delay:3.4s"/>
+        <circle class="globe-flake" cx="148" cy="40" r="1.9" fill="#fff" style="animation-duration:5.9s;animation-delay:0.4s"/>
+        <circle class="globe-flake" cx="178" cy="54" r="1.5" fill="#fff" style="animation-duration:6.4s;animation-delay:2.5s"/>
       </svg>
-    </div>
+    </button>
     <div class="globe-base">
-      <div class="globe-plaque">Winter · 2026</div>
+      <div class="globe-plaque">25 · 12 · 2026</div>
     </div>
+    <div class="globe-hint">Tap the globe for a little flurry</div>
   </div>
-  <p>Take a slow breath and let the snow fall for a moment.<br>May tonight feel gentle and easy on your heart.</p>
 </section>
 
 <section class="memories" id="memories">
   <div class="section-head">
-    <div class="eyebrow">The little things we keep</div>
-    <h2>Our Little Moments</h2>
-    <p>Tap any card to read the note behind it.</p>
+    <div class="eyebrow">Little things that happen</div>
+    <h2>With You</h2>
   </div>
   <div class="timeline" id="timeline"></div>
 </section>
 
 <section class="string-gallery" id="snapshots">
   <div class="section-head">
-    <div class="eyebrow">Hung up to keep</div>
-    <h2>Little Snapshots</h2>
-    <p>A few extra frames clipped on a string—just little moments worth keeping around.</p>
+    <h2>I like these pic</h2>
   </div>
   <div class="string-stage">
     <div class="string-line"></div>
@@ -289,11 +296,11 @@ section{scroll-margin-top:68px;}
 
 <section class="letter" id="letter">
   <div class="section-head">
-    <div class="eyebrow">A few words from the heart</div>
     <h2>A Letter for You</h2>
   </div>
   <div class="letter-card">
-    <h2>Merry Christmas!</h2>
+    <h2>Dear Panda,</h2>
+    <p>Merry Christmas! 🎄</p>
     <p>I don’t know if you’ll like this, but I just wanted to make something for you na eiei.</p>
     <p>Thank you for everything. Ever since I got to know you, a lot of things have changed for me, and I’ve been really happy.</p>
     <p>I love seeing you smile, so I hope you get to smile a lot. Don’t stress yourself out too much, okay?</p>
@@ -305,9 +312,9 @@ section{scroll-margin-top:68px;}
 
 <section class="gift" id="surprise">
   <div class="section-head">
-    <div class="eyebrow">One last little thing</div>
-    <h2>A Special Surprise</h2>
-    <p>Tap the gift box to open a small Christmas card you can keep.</p>
+    <div class="eyebrow">Another thing</div>
+    <h2>A Gift For You</h2>
+    <p>Tap the gift box.</p>
   </div>
   <button class="giftbox" type="button" aria-label="Open Christmas gift card" aria-expanded="false" onclick="toggleGiftCard(this)">
     <svg id="giftIcon" viewBox="0 0 96 96" width="84" height="84" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -320,24 +327,21 @@ section{scroll-margin-top:68px;}
 
   <div class="secret" id="secret">
     <div class="gift-card" id="giftCard">
-      <div class="gift-card-ornament">✦   Christmas Gift Card   ✦</div>
+      <div class="gift-card-ornament">✦   Christmas Gift   ✦</div>
       <h3 class="gift-card-title">For Panda</h3>
-      <div class="gift-card-sub">Your Choice · No Strings Attached</div>
       <div class="gift-card-divider"></div>
-      <p class="gift-card-copy">“I want to give you something that makes you happy. You get to choose.”</p>
-      <p class="gift-card-note">Whether it is a treat, a book, a cozy evening, or something you have had your eye on for a while, pick whatever feels right for you—whenever you want it.</p>
+      <p class="gift-card-copy">“I didn't know what to get you, so if there's anything you want or anything you're craving, just let me know.”</p>
+      <p class="gift-card-note">Or maybe I already got you a gift... I don't know :P</p>
       <div class="gift-card-meta">
-        <span>Valid: Whenever you feel like it · December 2026</span>
+        <span>25 December 2026</span>
         <span class="gift-card-sig">With care, Palm ♡</span>
       </div>
     </div>
-    <div class="no-pressure">No need to reply right away—just keep this if you like it.</div>
   </div>
 </section>
 
 <footer>
   <strong>A Little Christmas for Panda</strong><br>
-  <span>Made with warmth, care, and a little bit of magic.</span><br>
   <span>December 2026 · From Palm ♡</span>
 </footer>
 
@@ -406,14 +410,13 @@ const MOMENTS = [
   }
 ];
 
-
 const SNAPSHOTS = [
-  { src: 'images/images1.jpg', alt: 'Snapshot 01', title: 'Snapshot 01', note: 'A small moment worth pinning up and smiling back at.' },
-  { src: 'images/images2.jpg', alt: 'Snapshot 02', title: 'Snapshot 02', note: 'Another quiet piece of our everyday memories.' },
-  { src: 'images/images3.jpg', alt: 'Twin Mood', title: 'Twin Mood', note: 'Side by side with a sleepy little cat making the exact same face—still one of the funniest little frames in the set.' },
-  { src: 'images/images4.jpg', alt: 'Snapshot 04', title: 'Snapshot 04', note: 'Just a frame that made me smile when I saw it again.' },
-  { src: 'images/images5.jpg', alt: 'Snapshot 05', title: 'Snapshot 05', note: 'One more memory clipped onto the string.' },
-  { src: 'images/images6.jpg', alt: 'Snapshot 06', title: 'Snapshot 06', note: 'Ending this little line with another gentle smile.' }
+  { src: 'images/images1.jpg', alt: 'Snapshot 01' },
+  { src: 'images/images2.jpg', alt: 'Snapshot 02' },
+  { src: 'images/images3.jpg', alt: 'Twin Mood' },
+  { src: 'images/images4.jpg', alt: 'Snapshot 04' },
+  { src: 'images/images5.jpg', alt: 'Snapshot 05' },
+  { src: 'images/images6.jpg', alt: 'Snapshot 06' }
 ];
 
 function iconSvg(kind) {
@@ -444,14 +447,22 @@ function renderDynamicSections() {
   }).join('');
 
   const sr = document.getElementById('stringRow');
-  sr.innerHTML = SNAPSHOTS.map((s) => {
-    const t = s.title.replace(/'/g, "\\'");
-    const n = s.note.replace(/'/g, "\\'");
-    return `<div class="hanging-polaroid" onclick="openMemory('${t}','${n}')">
+  sr.innerHTML = SNAPSHOTS.map((s) => (
+    `<div class="hanging-polaroid">
       <div class="hanging-photo"><div>${s.src.replace('images/','')}</div><img src="${s.src}" alt="${s.alt}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-    </div>`;
-  }).join('');
+    </div>`
+  )).join('');
 }
+
+let flurryTimeout = null;
+document.getElementById('snowglobeBtn').addEventListener('click', (e) => {
+  const globe = e.currentTarget;
+  globe.classList.remove('flurry');
+  void globe.offsetWidth;
+  globe.classList.add('flurry');
+  clearTimeout(flurryTimeout);
+  flurryTimeout = setTimeout(() => globe.classList.remove('flurry'), 2200);
+});
 
 function openMemory(title, text) {
   document.getElementById('modalTitle').textContent = title;
@@ -515,7 +526,6 @@ resize();
 requestAnimationFrame(draw);
 renderDynamicSections();
 
-// Music-box Christmas chime (slower, gentler tempo)
 const BEAT_MS = 620;
 const XMAS_BOX = [
   [392.00, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
@@ -529,31 +539,24 @@ function playMusicBoxNote(freq, beats) {
   if (!audioCtx || !playing) return;
   const now = audioCtx.currentTime;
   const dur = beats * (BEAT_MS / 1000);
-
   const fund = audioCtx.createOscillator();
   const over = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   const overGain = audioCtx.createGain();
-
   fund.type = 'sine';
   fund.frequency.setValueAtTime(freq, now);
-
   over.type = 'triangle';
   over.frequency.setValueAtTime(freq * 2, now);
-
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.linearRampToValueAtTime(0.045, now + 0.018);
   gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(dur * 1.55, 0.8));
-
   overGain.gain.setValueAtTime(0.0001, now);
   overGain.gain.linearRampToValueAtTime(0.011, now + 0.012);
   overGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-
   fund.connect(gain);
   over.connect(overGain);
   overGain.connect(gain);
   gain.connect(audioCtx.destination);
-
   fund.start(now);
   over.start(now);
   fund.stop(now + Math.max(dur * 1.6, 0.85));
